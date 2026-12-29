@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amine3068.github.io/mt5-prop-trading-toolkit/sitemap.xml

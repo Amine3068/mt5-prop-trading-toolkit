@@ -1,0 +1,7 @@
+InpRole=0
+InpChannelId=CH1
+InpTimerMs=50
+InpStartArmed=false
+InpIgnorePreExisting=true
+InpAutoTheme=true
+InpDefaultTheme=0

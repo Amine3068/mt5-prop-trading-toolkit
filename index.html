@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zero-DLL MT5 &amp; MT4 Prop-Firm Trading Toolkit | Open-Source MQL5 &amp; Presets</title>
+  <meta name="description" content="Complete zero-DLL MetaTrader 5 &amp; MetaTrader 4 prop-firm toolkit by Aminou Tcha Abi (electron3068): 7 MQL5 Market utilities and indicators (3 free), 3 open-source MQL5 CodeBase indicators, 18 verified .set presets, and 8 illustrated setup manuals." />
+  <link rel="canonical" href="https://amine3068.github.io/mt5-prop-trading-toolkit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zero-DLL MT5 &amp; MT4 Prop-Firm Trading Toolkit" />
+  <meta property="og:description" content="7 MQL5 Market tools (3 Free), 3 open-source MQL5 CodeBase indicators (.mq5), 18 verified .set presets, and zero DLL / zero WebRequest architecture." />
+  <meta property="og:url" content="https://amine3068.github.io/mt5-prop-trading-toolkit/" />
+  <meta property="og:image" content="https://amine3068.github.io/mt5-prop-trading-toolkit/assets/img/kz_01_sessions_dark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zero-DLL MT5 &amp; MT4 Prop-Firm Trading Toolkit" />
+  <meta name="twitter:description" content="Free Session Killzones, MT4-to-MT5 Trade Copier Bridge, Lot Sizing, Trade Manager, Risk Ledger, and 3 open-source MQL5 CodeBase indicators." />
+  <meta name="twitter:image" content="https://amine3068.github.io/mt5-prop-trading-toolkit/assets/img/kz_01_sessions_dark.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Zero-DLL MT5 & MT4 Prop-Firm Trading Toolkit",
+    "url": "https://amine3068.github.io/mt5-prop-trading-toolkit/",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Session Killzones and Prop HUD","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","url":"https://www.mql5.com/en/market/product/222760"}},
+      {"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Relay MT4 Trade Copier Bridge","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 4","url":"https://www.mql5.com/en/market/product/222677"}},
+      {"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"QuickRisk Visual Lot Calculator","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","url":"https://www.mql5.com/en/market/product/222576"}},
+      {"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Meridian Liquidity and Structure Engine","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","url":"https://www.mql5.com/en/market/product/222545"}},
+      {"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"DeskGuard Risk and Magic Ledger","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","url":"https://www.mql5.com/en/market/product/222503"}},
+      {"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"Caliber Trade Manager Pro","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","url":"https://www.mql5.com/en/market/product/222587"}},
+      {"@type":"ListItem","position":7,"item":{"@type":"SoftwareApplication","name":"Relay Prop Trade Copier","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","url":"https://www.mql5.com/en/market/product/222653"}},
+      {"@type":"ListItem","position":8,"item":{"@type":"SoftwareApplication","name":"Anchored Session VWAP with Standard Deviation Bands","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","url":"https://www.mql5.com/en/code/81751"}},
+      {"@type":"ListItem","position":9,"item":{"@type":"SoftwareApplication","name":"MTF Trend and Volatility Regime Matrix","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","url":"https://www.mql5.com/en/code/81758"}},
+      {"@type":"ListItem","position":10,"item":{"@type":"SoftwareApplication","name":"ATR Chandelier Trailing Stop","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","url":"https://www.mql5.com/en/code/81760"}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0d1424" stroke="#334155"/>
+          <path d="M8 23L13.5 9h2.2L21 23h-2.5l-1.2-3.4h-5.4L10.7 23H8zm4.6-5.4h3.9l-1.95-5.6-1.95 5.6z" fill="#38bdf8"/>
+          <path d="M19 11h7v2.1h-2.4V23h-2.2v-9.9H19V11z" fill="#10b981"/>
+        </svg>
+        <span>Prop-Firm <span class="hide-sm">MT5 &amp; MT4 </span>Toolkit</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#catalog">Tools (10)</a>
+        <a href="#presets">Presets (.set)</a>
+        <a href="#guides">Guides (8)</a>
+        <a href="https://github.com/Amine3068/mt5-prop-trading-toolkit" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://www.mql5.com/en/users/electron3068/seller" target="_blank" rel="noopener">MQL5 Storefront</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Zero DLL &bull; Zero WebRequest &bull; MT5 &amp; MT4</div>
+          <h1>Zero-DLL MT5 &amp; MT4 Prop-Firm Toolkit</h1>
+          <p class="hero-sub">
+            A cohesive suite of chart utilities, execution tools, a native MT4&harr;MT5 local copier bridge, and open-source MQL5 indicators built by <strong>Aminou Tcha Abi (electron3068)</strong> with live MQL5 Market widgets and verified <code>.set</code> presets.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#catalog">Browse Free &amp; Open-Source Tools</a>
+            <a class="btn btn-ghost" href="https://www.mql5.com/en/users/electron3068/seller" target="_blank" rel="noopener">Official MQL5 Storefront</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>7 Tools</strong><span>MQL5 Market (3 Free)</span></div>
+            <div class="stat"><strong>3 Open-Source</strong><span>CodeBase .mq5 (MIT)</span></div>
+            <div class="stat"><strong>18 Presets</strong><span>UTF-16LE &amp; ASCII .set</span></div>
+            <div class="stat"><strong>0 DLL</strong><span>Zero external servers</span></div>
+          </div>
+        </div>
+        <div class="hero-frame">
+          <img src="assets/img/kz_01_sessions_dark.png" alt="Session Killzones and Prop HUD v1.10 running on XAUUSD M15 Obsidian Dark chart" width="1100" height="620" />
+          <div class="hero-cap">
+            <span>Session Killzones and Prop HUD v1.10 &mdash; XAUUSD M15</span>
+            <a href="https://www.mql5.com/en/market/product/222760" target="_blank" rel="noopener">MQL5 Market &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>All 10 Tools &mdash; Market Suite &amp; Open-Source CodeBase</h2>
+            <p class="section-sub">Live pricing, ratings, and downloads load directly from official MQL5 Market widgets. Open-source <code>.mq5</code> files are hosted right in this repository.</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter tools">
+            <button class="pill active" type="button" data-filter="all">All (10)</button>
+            <button class="pill" type="button" data-filter="free">Free Market (3)</button>
+            <button class="pill" type="button" data-filter="pro">Pro Suite (4)</button>
+            <button class="pill" type="button" data-filter="oss">Open-Source .mq5 (3)</button>
+          </div>
+        </div>
+
+        <div class="grid" id="tool-grid">
+          <!-- 1. Session Killzones (FREE MT5) -->
+          <article class="card" data-group="free">
+            <div class="card-media">
+              <img src="assets/img/kz_01_sessions_dark.png" alt="Session Killzones and Prop HUD v1.10 on XAUUSD M15" loading="lazy" width="1100" height="620" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-free">Free Market</span>
+                <span class="tag">MT5 Indicator</span>
+                <span class="tag">v1.10</span>
+              </div>
+              <h3>Session Killzones and Prop HUD</h3>
+              <ul>
+                <li>Asia, London, NY &amp; Overlap boxes with crisp outlines, 50% equilibrium midlines, and auto broker UTC offset.</li>
+                <li>FTMO daily drawdown anchor (<code>Max(StartBal, StartEq)</code>), ADR(14)%, Spread/%ATR, and native MT5 calendar countdown.</li>
+                <li>4 non-repainting <code>iCustom()</code> buffers (<code>PDH</code>, <code>PDL</code>, <code>SessionMask</code>, running <code>SessionMid</code>).</li>
+              </ul>
+              <div class="widget-wrap">
+                <div class="widget-box">
+                  <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222760" title="Download Session Killzones and Prop HUD technical indicator from MQL5 Market">
+                    <img src="https://www.mql5.com/en/market/widget/222760/mid?f=1&amp;fw=html" alt="Session Killzones and Prop HUD MQL5 Market widget" width="400" height="60" />
+                  </a>
+                </div>
+                <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+              </div>
+              <div class="card-links">
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/blogs/post/787375" target="_blank" rel="noopener">Setup &amp; iCustom() Guide</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Amine3068/mt5-prop-trading-toolkit/tree/main/presets/222760" target="_blank" rel="noopener">3 .set Presets</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Relay MT4 Bridge (FREE MT4) -->
+          <article class="card" data-group="free">
+            <div class="card-media">
+              <img src="assets/img/rly4_01_mt4_to_mt5_dark.png" alt="Relay MT4 Trade Copier Bridge linked natively with MT5 over RLY2" loading="lazy" width="1100" height="620" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-free">Free Market</span>
+                <span class="tag">MT4 Utility</span>
+                <span class="tag">RLY2 Bridge</span>
+              </div>
+              <h3>Relay MT4 Trade Copier Bridge</h3>
+              <ul>
+                <li>Standalone MT4&harr;MT4 copier or native bidirectional MT4&harr;MT5 bridge paired with <code>Relay Prop Trade Copier (222653)</code>.</li>
+                <li>50 ms atomic <code>FILE_COMMON</code> IPC with FNV-1a checksum &mdash; zero DLL, zero WebRequest, zero <code>Sleep()</code>.</li>
+                <li>Automatic MT4 <code>&quot;from #ticket&quot;</code> partial-close remainder rebinding, contract normalization, and daily DD guard.</li>
+              </ul>
+              <div class="widget-wrap">
+                <div class="widget-box">
+                  <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222677" title="Download Relay MT4 Trade Copier Bridge utility from MQL5 Market">
+                    <img src="https://www.mql5.com/en/market/widget/222677/mid?f=1&amp;fw=html" alt="Relay MT4 Trade Copier Bridge MQL5 Market widget" width="400" height="60" />
+                  </a>
+                </div>
+                <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+              </div>
+              <div class="card-links">
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/blogs/post/787327" target="_blank" rel="noopener">MT4&harr;MT5 Setup Guide</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Amine3068/mt5-prop-trading-toolkit/tree/main/presets/222677" target="_blank" rel="noopener">2 .set Presets</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. QuickRisk (FREE MT5) -->
+          <article class="card" data-group="free">
+            <div class="card-media">
+              <img src="assets/img/qr_01_dark_gold_mkt.png" alt="QuickRisk Visual Lot Calculator on XAUUSD Obsidian Dark chart" loading="lazy" width="1100" height="620" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-free">Free Market</span>
+                <span class="tag">MT5 Utility</span>
+                <span class="tag">v1.10</span>
+              </div>
+              <h3>QuickRisk Visual Lot Calculator</h3>
+              <ul>
+                <li>Draggable Entry/SL/TP chart lines with live lot sizing, commission accounting, and 95% free-margin cap.</li>
+                <li>Portfolio SL risk cap, max spread % of SL guard, multi-TP split (1&ndash;3 TPs), Auto-BE, and hotkeys (<code>Shift+B/M/A/Z/E</code>).</li>
+                <li>Starts safely disarmed (<code>InpStartArmed=false</code>) with native MT5 high-impact economic calendar badge.</li>
+              </ul>
+              <div class="widget-wrap">
+                <div class="widget-box">
+                  <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222576" title="Download QuickRisk Visual Lot Calculator from MQL5 Market">
+                    <img src="https://www.mql5.com/en/market/widget/222576/mid?f=1&amp;fw=html" alt="QuickRisk Visual Lot Calculator MQL5 Market widget" width="400" height="60" />
+                  </a>
+                </div>
+                <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+              </div>
+              <div class="card-links">
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/blogs/post/787225" target="_blank" rel="noopener">Setup Guide</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Amine3068/mt5-prop-trading-toolkit/tree/main/presets/222576" target="_blank" rel="noopener">2 .set Presets</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Relay Prop Trade Copier (PRO MT5) -->
+          <article class="card" data-group="pro">
+            <div class="card-media">
+              <img src="assets/img/rly_01_slave_link_dark.png" alt="Relay Prop Trade Copier MT5 slave telemetry dashboard" loading="lazy" width="1100" height="620" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-pro">Pro Suite</span>
+                <span class="tag">MT5 Utility</span>
+                <span class="tag">RLY2</span>
+              </div>
+              <h3>Relay Prop Trade Copier</h3>
+              <ul>
+                <li>Multi-account MT5&harr;MT5 &amp; native MT4&harr;MT5 copier over atomic 50 ms <code>FILE_COMMON</code> IPC with Master offline watchdog.</li>
+                <li>Risk-Match-SL sizing, cross-broker contract normalization, 3-tier auto alias mapper, and optional execution jitter hygiene.</li>
+                <li>Built-in FTMO Daily/Max DD fortress, 10% pass-target lockout, pending orders, and proportional partial-close sync.</li>
+              </ul>
+              <div class="widget-wrap">
+                <div class="widget-box">
+                  <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222653" title="Download Relay Prop Trade Copier from MQL5 Market">
+                    <img src="https://www.mql5.com/en/market/widget/222653/mid?f=1&amp;fw=html" alt="Relay Prop Trade Copier MQL5 Market widget" width="400" height="60" />
+                  </a>
+                </div>
+                <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+              </div>
+              <div class="card-links">
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/blogs/post/787298" target="_blank" rel="noopener">Setup Guide</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Amine3068/mt5-prop-trading-toolkit/tree/main/presets/222653" target="_blank" rel="noopener">3 .set Presets</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Caliber Trade Manager Pro (PRO MT5) -->
+          <article class="card" data-group="pro">
+            <div class="card-media">
+              <img src="assets/img/cal_01_trade_oco_dark.png" alt="Caliber Trade Manager Pro OCO breakout bracket panel on XAUUSD M15" loading="lazy" width="1100" height="620" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-pro">Pro Suite</span>
+                <span class="tag">MT5 Utility</span>
+                <span class="tag">OCO &amp; Stealth</span>
+              </div>
+              <h3>Caliber Trade Manager Pro</h3>
+              <ul>
+                <li>4-tab execution terminal: Market, Pending, and visual OCO breakout brackets with 1&ndash;4 TP splits and portfolio risk cap.</li>
+                <li>6 trailing modes (Points, ATR, N-Bar, EMA, R-Step Ratchet), Auto-BE, and 3-stage automatic partial closes.</li>
+                <li>Stealth virtual SL/TP paired with a wider server-side catastrophe hard SL plus prop DD &amp; native calendar guard.</li>
+              </ul>
+              <div class="widget-wrap">
+                <div class="widget-box">
+                  <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222587" title="Download Caliber Trade Manager Pro from MQL5 Market">
+                    <img src="https://www.mql5.com/en/market/widget/222587/mid?f=1&amp;fw=html" alt="Caliber Trade Manager Pro MQL5 Market widget" width="400" height="60" />
+                  </a>
+                </div>
+                <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+              </div>
+              <div class="card-links">
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/blogs/post/787243" target="_blank" rel="noopener">Setup Guide</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Amine3068/mt5-prop-trading-toolkit/tree/main/presets/222587" target="_blank" rel="noopener">3 .set Presets</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. DeskGuard Risk and Magic Ledger (PRO MT5) -->
+          <article class="card" data-group="pro">
+            <div class="card-media">
+              <img src="assets/img/dg_tab_0_guard.png" alt="DeskGuard Risk and Magic Ledger Prop-Firm DD Guard tab" loading="lazy" width="1100" height="620" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-pro">Pro Suite</span>
+                <span class="tag">MT5 Utility</span>
+                <span class="tag">DD Guard</span>
+              </div>
+              <h3>DeskGuard Risk and Magic Ledger</h3>
+              <ul>
+                <li>Static, Trailing High-Water Equity, and Trailing EOD max DD modes with Monitor-Only or Active Protect enforcement.</li>
+                <li>Per-Magic EA attribution ledger with human-readable aliases (<code>0=Manual;101=Gold</code>) and per-magic daily loss halt.</li>
+                <li>Native MT5 economic calendar news guard (alert, delete pendings, or flatten) plus consistency cap &amp; CSV audit tab.</li>
+              </ul>
+              <div class="widget-wrap">
+                <div class="widget-box">
+                  <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222503" title="Download DeskGuard Risk and Magic Ledger from MQL5 Market">
+                    <img src="https://www.mql5.com/en/market/widget/222503/mid?f=1&amp;fw=html" alt="DeskGuard Risk and Magic Ledger MQL5 Market widget" width="400" height="60" />
+                  </a>
+                </div>
+                <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+              </div>
+              <div class="card-links">
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/blogs/post/787188" target="_blank" rel="noopener">Setup Guide</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Amine3068/mt5-prop-trading-toolkit/tree/main/presets/222503" target="_blank" rel="noopener">3 .set Presets</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Meridian Liquidity & Structure Engine (PRO MT5) -->
+          <article class="card" data-group="pro">
+            <div class="card-media">
+              <img src="assets/img/mls_02_dark_full.png" alt="Meridian Liquidity and Structure Engine showing BSL/SSL sweeps, FVGs, and MTF bias" loading="lazy" width="1100" height="620" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-pro">Pro Suite</span>
+                <span class="tag">MT5 Indicator</span>
+                <span class="tag">8 Buffers</span>
+              </div>
+              <h3>Meridian Liquidity and Structure Engine</h3>
+              <ul>
+                <li>Non-repainting closed-bar BSL/SSL sweeps, BOS/CHoCH structure breaks, and unmitigated Fair Value Gaps (FVGs).</li>
+                <li>Optional H4/D1 MTF bias filter, toggleable on-chart layers (<code>SESS</code>, <code>LIQ</code>, <code>STR</code>, <code>FVG</code>), and push/popup alerts.</li>
+                <li>Exposes 8 non-repainting <code>iCustom()</code> buffers for EA integration with auto UTC session detection.</li>
+              </ul>
+              <div class="widget-wrap">
+                <div class="widget-box">
+                  <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222545" title="Download Meridian Liquidity and Structure Engine from MQL5 Market">
+                    <img src="https://www.mql5.com/en/market/widget/222545/mid?f=1&amp;fw=html" alt="Meridian Liquidity and Structure Engine MQL5 Market widget" width="400" height="60" />
+                  </a>
+                </div>
+                <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+              </div>
+              <div class="card-links">
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/blogs/post/787211" target="_blank" rel="noopener">Setup Guide</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Amine3068/mt5-prop-trading-toolkit/tree/main/presets/222545" target="_blank" rel="noopener">2 .set Presets</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Anchored Session VWAP (OSS CodeBase) -->
+          <article class="card" data-group="oss">
+            <div class="card-media">
+              <img src="assets/img/vwap_01_dark.png" alt="Anchored Session VWAP with +/-1s and +/-2s bands on XAUUSD M15" loading="lazy" width="750" height="450" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-oss">Open-Source MIT</span>
+                <span class="tag">CodeBase 81751</span>
+                <span class="tag">MT5 .mq5</span>
+              </div>
+              <h3>Anchored Session VWAP with Std Dev Bands</h3>
+              <ul>
+                <li>Anchor-shifted variance (<code>d = tp - p0</code>) eliminates floating-point cancellation on BTCUSD, US30, and XAUUSD.</li>
+                <li>4 UTC anchors (Daily custom hour, Weekly Mon 00 UTC, London 07 UTC, NY 12 UTC) &amp; bit-exact live incremental seeding.</li>
+                <li>5 non-repainting <code>iCustom()</code> buffers plus auto Dark/Light Z-score badge (15/15 real-code tests passed).</li>
+              </ul>
+              <div class="card-links" style="margin-top:auto;">
+                <a class="btn btn-primary btn-sm" href="open-source-mql5/Anchored_Session_VWAP_Bands.mq5" download>Download .mq5</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81751" target="_blank" rel="noopener">MQL5 CodeBase #81751</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. MTF Trend & Volatility Matrix (OSS CodeBase) -->
+          <article class="card" data-group="oss">
+            <div class="card-media">
+              <img src="assets/img/mtfm_01_dark.png" alt="MTF Trend and Volatility Regime Matrix showing M5 to D1 alignment on XAUUSD" loading="lazy" width="750" height="450" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-oss">Open-Source MIT</span>
+                <span class="tag">CodeBase 81758</span>
+                <span class="tag">MT5 .mq5</span>
+              </div>
+              <h3>MTF Trend and Volatility Regime Matrix</h3>
+              <ul>
+                <li>Evaluates strictly closed bars across 6 timeframes (M5..D1) using EMA(21/55) trend+slope &amp; RSI(14) zones.</li>
+                <li>ATR(14) volatility percentile rank (<code>LOW &lt;25%</code>, <code>NORM</code>, <code>HIGH &ge;75%</code>) and aligned confluence score (<code>-6..+6</code>).</li>
+                <li>Auto Dark/Light panel &amp; 3 <code>iCustom()</code> buffers (12/12 real-code tests passed, 0 validation errors).</li>
+              </ul>
+              <div class="card-links" style="margin-top:auto;">
+                <a class="btn btn-primary btn-sm" href="open-source-mql5/MTF_Trend_Volatility_Matrix.mq5" download>Download .mq5</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81758" target="_blank" rel="noopener">MQL5 CodeBase #81758</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. ATR Chandelier Trailing Stop (OSS CodeBase) -->
+          <article class="card" data-group="oss">
+            <div class="card-media">
+              <img src="assets/img/chand_01_dark.png" alt="ATR Chandelier Trailing Stop tracking XAUUSD M15 trend flips" loading="lazy" width="750" height="450" />
+            </div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-oss">Open-Source MIT</span>
+                <span class="tag">CodeBase 81760</span>
+                <span class="tag">MT5 .mq5</span>
+              </div>
+              <h3>ATR Chandelier Trailing Stop</h3>
+              <ul>
+                <li>Self-contained, zero-handle Wilder ATR and monotonic Chandelier Exit ratchet with reversal dots.</li>
+                <li>Internal state calculation buffers guarantee bit-exact live incremental resumption on every tick.</li>
+                <li>Auto Dark/Light badge (direction, stop price, ATR distance) &amp; 5 <code>iCustom()</code> buffers (12/12 tests passed).</li>
+              </ul>
+              <div class="card-links" style="margin-top:auto;">
+                <a class="btn btn-primary btn-sm" href="open-source-mql5/ATR_Chandelier_Trailing_Stop.mq5" download>Download .mq5</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81760" target="_blank" rel="noopener">MQL5 CodeBase #81760</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="presets">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>18 Verified <code>.set</code> Preset Files</h2>
+            <p class="section-sub">Load in MetaTrader via <strong>Inputs &rarr; Load</strong>. MT5 presets use UTF-16LE with BOM; MT4 presets use ASCII. Every key was verified against real source inputs.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Format</th>
+                <th>Ready-to-Load Presets (Direct Download)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Session Killzones (222760)</strong></td>
+                <td>MT5 UTF-16LE</td>
+                <td class="preset-chips">
+                  <a class="chip" href="presets/222760/Killzones_FTMO_AutoUTC_Dark.set" download>FTMO_AutoUTC_Dark.set</a>
+                  <a class="chip" href="presets/222760/Killzones_InstantFunding_3pct_AutoTheme.set" download>InstantFunding_3pct_AutoTheme.set</a>
+                  <a class="chip" href="presets/222760/Killzones_CleanLight_WhiteChart.set" download>CleanLight_WhiteChart.set</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>QuickRisk (222576)</strong></td>
+                <td>MT5 UTF-16LE</td>
+                <td class="preset-chips">
+                  <a class="chip" href="presets/222576/QuickRisk_PropFirm_0.5pct_AutoBE.set" download>PropFirm_0.5pct_AutoBE.set</a>
+                  <a class="chip" href="presets/222576/QuickRisk_Standard_1pct_Light.set" download>Standard_1pct_Light.set</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>DeskGuard (222503)</strong></td>
+                <td>MT5 UTF-16LE</td>
+                <td class="preset-chips">
+                  <a class="chip" href="presets/222503/DeskGuard_FTMO_2Step_5Daily_10Max.set" download>FTMO_2Step_5Daily_10Max.set</a>
+                  <a class="chip" href="presets/222503/DeskGuard_InstantFunding_3Daily_10Trail.set" download>InstantFunding_3Daily_10Trail.set</a>
+                  <a class="chip" href="presets/222503/DeskGuard_MonitorOnly_LightChart.set" download>MonitorOnly_LightChart.set</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Caliber (222587)</strong></td>
+                <td>MT5 UTF-16LE</td>
+                <td class="preset-chips">
+                  <a class="chip" href="presets/222587/Caliber_PropFirm_0.5pct_AutoBE_FTMO.set" download>PropFirm_0.5pct_AutoBE_FTMO.set</a>
+                  <a class="chip" href="presets/222587/Caliber_Scalper_1pct_ATR_Trail_3TP.set" download>Scalper_1pct_ATR_Trail_3TP.set</a>
+                  <a class="chip" href="presets/222587/Caliber_Stealth_CleanLight.set" download>Stealth_CleanLight.set</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Meridian (222545)</strong></td>
+                <td>MT5 UTF-16LE</td>
+                <td class="preset-chips">
+                  <a class="chip" href="presets/222545/Meridian_XAUUSD_M15_CleanFocus.set" download>XAUUSD_M15_CleanFocus.set</a>
+                  <a class="chip" href="presets/222545/Meridian_Forex_FullLiquidity_Light.set" download>Forex_FullLiquidity_Light.set</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Relay MT5 (222653)</strong></td>
+                <td>MT5 UTF-16LE</td>
+                <td class="preset-chips">
+                  <a class="chip" href="presets/222653/Relay_MT5_Master_CH1_Fast50ms.set" download>Master_CH1_Fast50ms.set</a>
+                  <a class="chip" href="presets/222653/Relay_MT5_Slave_FTMO_RiskMatchSL.set" download>Slave_FTMO_RiskMatchSL.set</a>
+                  <a class="chip" href="presets/222653/Relay_MT5_Slave_MultiAccount_Hygiene.set" download>Slave_MultiAccount_Hygiene.set</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Relay MT4 Bridge (222677)</strong></td>
+                <td>MT4 ASCII</td>
+                <td class="preset-chips">
+                  <a class="chip" href="presets/222677/Relay_MT4_Master_to_MT5_CH1.set" download>Master_to_MT5_CH1.set</a>
+                  <a class="chip" href="presets/222677/Relay_MT4_Slave_from_MT5_PropSafe.set" download>Slave_from_MT5_PropSafe.set</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guides">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>8 Illustrated Setup Manuals</h2>
+            <p class="section-sub">Step-by-step configuration, <code>iCustom()</code> code snippets, and architecture guides published on MQL5 Blogs.</p>
+          </div>
+        </div>
+        <div class="guides-grid">
+          <a class="guide-card" href="https://www.mql5.com/en/blogs/post/787377" target="_blank" rel="noopener">
+            <small>Pillar Guide</small>
+            <strong>Complete Prop-Firm MT5 &amp; MT4 Workflow</strong>
+            <span>All 7 Market tools + end-to-end setup &rarr;</span>
+          </a>
+          <a class="guide-card" href="https://www.mql5.com/en/blogs/post/787375" target="_blank" rel="noopener">
+            <small>Free MT5</small>
+            <strong>Session Killzones &amp; Prop HUD v1.10</strong>
+            <span>UTC offset, ADR, news &amp; iCustom() &rarr;</span>
+          </a>
+          <a class="guide-card" href="https://www.mql5.com/en/blogs/post/787327" target="_blank" rel="noopener">
+            <small>Free MT4</small>
+            <strong>Relay MT4 Trade Copier Bridge (RLY2)</strong>
+            <span>MT4&harr;MT5 &amp; MT4&harr;MT4 setup guide &rarr;</span>
+          </a>
+          <a class="guide-card" href="https://www.mql5.com/en/blogs/post/787225" target="_blank" rel="noopener">
+            <small>Free MT5</small>
+            <strong>QuickRisk Visual Lot Calculator</strong>
+            <span>Draggable risk lines &amp; hotkeys &rarr;</span>
+          </a>
+          <a class="guide-card" href="https://www.mql5.com/en/blogs/post/787298" target="_blank" rel="noopener">
+            <small>Pro MT5</small>
+            <strong>Relay Prop Trade Copier</strong>
+            <span>IPC bus, Risk-Match-SL &amp; hygiene &rarr;</span>
+          </a>
+          <a class="guide-card" href="https://www.mql5.com/en/blogs/post/787243" target="_blank" rel="noopener">
+            <small>Pro MT5</small>
+            <strong>Caliber Trade Manager Pro</strong>
+            <span>OCO brackets, 6 trails &amp; stealth SL &rarr;</span>
+          </a>
+          <a class="guide-card" href="https://www.mql5.com/en/blogs/post/787188" target="_blank" rel="noopener">
+            <small>Pro MT5</small>
+            <strong>DeskGuard Risk &amp; Magic Ledger</strong>
+            <span>DD enforcement &amp; per-magic kill &rarr;</span>
+          </a>
+          <a class="guide-card" href="https://www.mql5.com/en/blogs/post/787211" target="_blank" rel="noopener">
+            <small>Pro MT5</small>
+            <strong>Meridian Liquidity &amp; Structure</strong>
+            <span>Sweeps, BOS/CHoCH, FVGs &amp; buffers &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Aminou Tcha Abi (electron3068)</strong> &mdash; Independent MQL5 &amp; MT4 Developer<br />
+          <span>Open-source files in <code>open-source-mql5/</code> and <code>presets/</code> are licensed under MIT.</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <a href="https://www.mql5.com/en/users/electron3068/seller" target="_blank" rel="noopener">MQL5 Market Seller</a>
+          <a href="https://www.mql5.com/en/code/81751" target="_blank" rel="noopener">MQL5 CodeBase</a>
+          <a href="https://github.com/Amine3068/mt5-prop-trading-toolkit" target="_blank" rel="noopener">GitHub Repository</a>
+          <a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" target="_blank" rel="noopener nofollow">MQL5 Algo Trading Community</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Risk Disclaimer: Trading leveraged financial instruments (Forex, CFDs, metals, indices) carries a high level of risk and may not be suitable for all investors. Indicators, risk monitors, execution panels, and trade copiers are technical workflow tools only and do not constitute financial advice or guarantee profitability. Always test configurations on a demo account before using them live.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const pills = document.querySelectorAll('.pill[data-filter]');
+      const cards = document.querySelectorAll('#tool-grid .card');
+      pills.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          pills.forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          cards.forEach(function (card) {
+            const grp = card.getAttribute('data-group');
+            const show = (filter === 'all' || grp === filter);
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
