@@ -67,13 +67,13 @@ A cohesive ecosystem of **7 MQL5 Market utilities & indicators (3 Free)**, **3 M
 
 ---
 
-## 2. Open-Source MQL5 CodeBase Indicators (MIT)
+## 2. Open-Source MQL5 & MQL4 CodeBase Indicators (MIT)
 
-| Indicator | Source (`.mq5`) | MQL5 CodeBase | Highlights |
+| Indicator | MT5 Source / CodeBase | MT4 Source / CodeBase | Highlights |
 |---|---|---|---|
-| **Anchored Session VWAP Bands** | [`Anchored_Session_VWAP_Bands.mq5`](open-source-mql5/Anchored_Session_VWAP_Bands.mq5) | [#81751](https://www.mql5.com/en/code/81751) | Anchor-shifted variance (no BTC/Gold cancellation), 4 UTC anchors, 5 `iCustom()` buffers |
-| **MTF Trend & Vol Regime Matrix** | [`MTF_Trend_Volatility_Matrix.mq5`](open-source-mql5/MTF_Trend_Volatility_Matrix.mq5) | [#81758](https://www.mql5.com/en/code/81758) | Closed-bar M5..D1 EMA/RSI/ATR percentile matrix, 3 `iCustom()` buffers |
-| **ATR Chandelier Trailing Stop** | [`ATR_Chandelier_Trailing_Stop.mq5`](open-source-mql5/ATR_Chandelier_Trailing_Stop.mq5) | [#81760](https://www.mql5.com/en/code/81760) | Zero-handle Wilder ATR, monotonic ratchet, flip dots, 5 `iCustom()` buffers |
+| **Anchored Session VWAP Bands** | [`.mq5`](open-source-mql5/Anchored_Session_VWAP_Bands.mq5) · [#81751](https://www.mql5.com/en/code/81751) | [`.mq4`](open-source-mql4/Anchored_Session_VWAP_Bands_MT4.mq4) · [#81785](https://www.mql5.com/en/code/81785) | Anchor-shifted variance (no BTC/Gold cancellation), 4 UTC anchors, 5 `iCustom()` buffers |
+| **MTF Trend & Vol Regime Matrix** | [`.mq5`](open-source-mql5/MTF_Trend_Volatility_Matrix.mq5) · [#81758](https://www.mql5.com/en/code/81758) | [`.mq4`](open-source-mql4/MTF_Trend_Volatility_Matrix_MT4.mq4) · [#81786](https://www.mql5.com/en/code/81786) | Closed-bar M5..D1 EMA/RSI/ATR percentile matrix, 3 `iCustom()` buffers |
+| **ATR Chandelier Trailing Stop** | [`.mq5`](open-source-mql5/ATR_Chandelier_Trailing_Stop.mq5) · [#81760](https://www.mql5.com/en/code/81760) | [`.mq4`](open-source-mql4/ATR_Chandelier_Trailing_Stop_MT4.mq4) · [#81787](https://www.mql5.com/en/code/81787) | Zero-handle Wilder ATR, monotonic ratchet, flip dots, 5 `iCustom()` buffers |
 
 ---
 

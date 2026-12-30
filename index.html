@@ -75,7 +75,7 @@
           </div>
           <div class="stats">
             <div class="stat"><strong>7 Tools</strong><span>MQL5 Market (3 Free)</span></div>
-            <div class="stat"><strong>3 Open-Source</strong><span>CodeBase .mq5 (MIT)</span></div>
+            <div class="stat"><strong>6 Open-Source</strong><span>3 MT5 .mq5 &bull; 3 MT4 .mq4</span></div>
             <div class="stat"><strong>18 Presets</strong><span>UTF-16LE &amp; ASCII .set</span></div>
             <div class="stat"><strong>0 DLL</strong><span>Zero external servers</span></div>
           </div>
@@ -376,18 +376,19 @@
             <div class="card-body">
               <div class="tag-row">
                 <span class="tag tag-oss">Open-Source MIT</span>
-                <span class="tag">CodeBase 81751</span>
-                <span class="tag">MT5 .mq5</span>
+                <span class="tag">MT5 #81751 &bull; MT4 #81785</span>
               </div>
               <h3>Anchored Session VWAP with Std Dev Bands</h3>
               <ul>
                 <li>Anchor-shifted variance (<code>d = tp - p0</code>) eliminates floating-point cancellation on BTCUSD, US30, and XAUUSD.</li>
                 <li>4 UTC anchors (Daily custom hour, Weekly Mon 00 UTC, London 07 UTC, NY 12 UTC) &amp; bit-exact live incremental seeding.</li>
-                <li>5 non-repainting <code>iCustom()</code> buffers plus auto Dark/Light Z-score badge (15/15 real-code tests passed).</li>
+                <li>5 non-repainting <code>iCustom()</code> buffers plus auto Dark/Light Z-score badge (MT5 &amp; strict MT4 ports verified).</li>
               </ul>
               <div class="card-links" style="margin-top:auto;">
-                <a class="btn btn-primary btn-sm" href="open-source-mql5/Anchored_Session_VWAP_Bands.mq5" download>Download .mq5</a>
-                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81751" target="_blank" rel="noopener">MQL5 CodeBase #81751</a>
+                <a class="btn btn-primary btn-sm" href="open-source-mql5/Anchored_Session_VWAP_Bands.mq5" download>MT5 .mq5</a>
+                <a class="btn btn-primary btn-sm" href="open-source-mql4/Anchored_Session_VWAP_Bands_MT4.mq4" download>MT4 .mq4</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81751" target="_blank" rel="noopener">MT5 #81751</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81785" target="_blank" rel="noopener">MT4 #81785</a>
               </div>
             </div>
           </article>
@@ -400,18 +401,19 @@
             <div class="card-body">
               <div class="tag-row">
                 <span class="tag tag-oss">Open-Source MIT</span>
-                <span class="tag">CodeBase 81758</span>
-                <span class="tag">MT5 .mq5</span>
+                <span class="tag">MT5 #81758 &bull; MT4 #81786</span>
               </div>
               <h3>MTF Trend and Volatility Regime Matrix</h3>
               <ul>
                 <li>Evaluates strictly closed bars across 6 timeframes (M5..D1) using EMA(21/55) trend+slope &amp; RSI(14) zones.</li>
                 <li>ATR(14) volatility percentile rank (<code>LOW &lt;25%</code>, <code>NORM</code>, <code>HIGH &ge;75%</code>) and aligned confluence score (<code>-6..+6</code>).</li>
-                <li>Auto Dark/Light panel &amp; 3 <code>iCustom()</code> buffers (12/12 real-code tests passed, 0 validation errors).</li>
+                <li>Auto Dark/Light panel &amp; 3 <code>iCustom()</code> buffers (MT5 &amp; strict MT4 ports, 0 validation errors).</li>
               </ul>
               <div class="card-links" style="margin-top:auto;">
-                <a class="btn btn-primary btn-sm" href="open-source-mql5/MTF_Trend_Volatility_Matrix.mq5" download>Download .mq5</a>
-                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81758" target="_blank" rel="noopener">MQL5 CodeBase #81758</a>
+                <a class="btn btn-primary btn-sm" href="open-source-mql5/MTF_Trend_Volatility_Matrix.mq5" download>MT5 .mq5</a>
+                <a class="btn btn-primary btn-sm" href="open-source-mql4/MTF_Trend_Volatility_Matrix_MT4.mq4" download>MT4 .mq4</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81758" target="_blank" rel="noopener">MT5 #81758</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81786" target="_blank" rel="noopener">MT4 #81786</a>
               </div>
             </div>
           </article>
@@ -424,18 +426,19 @@
             <div class="card-body">
               <div class="tag-row">
                 <span class="tag tag-oss">Open-Source MIT</span>
-                <span class="tag">CodeBase 81760</span>
-                <span class="tag">MT5 .mq5</span>
+                <span class="tag">MT5 #81760 &bull; MT4 #81787</span>
               </div>
               <h3>ATR Chandelier Trailing Stop</h3>
               <ul>
                 <li>Self-contained, zero-handle Wilder ATR and monotonic Chandelier Exit ratchet with reversal dots.</li>
                 <li>Internal state calculation buffers guarantee bit-exact live incremental resumption on every tick.</li>
-                <li>Auto Dark/Light badge (direction, stop price, ATR distance) &amp; 5 <code>iCustom()</code> buffers (12/12 tests passed).</li>
+                <li>Auto Dark/Light badge (direction, stop price, ATR distance) &amp; 5 <code>iCustom()</code> buffers (MT5 &amp; strict MT4 ports).</li>
               </ul>
               <div class="card-links" style="margin-top:auto;">
-                <a class="btn btn-primary btn-sm" href="open-source-mql5/ATR_Chandelier_Trailing_Stop.mq5" download>Download .mq5</a>
-                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81760" target="_blank" rel="noopener">MQL5 CodeBase #81760</a>
+                <a class="btn btn-primary btn-sm" href="open-source-mql5/ATR_Chandelier_Trailing_Stop.mq5" download>MT5 .mq5</a>
+                <a class="btn btn-primary btn-sm" href="open-source-mql4/ATR_Chandelier_Trailing_Stop_MT4.mq4" download>MT4 .mq4</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81760" target="_blank" rel="noopener">MT5 #81760</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.mql5.com/en/code/81787" target="_blank" rel="noopener">MT4 #81787</a>
               </div>
             </div>
           </article>
