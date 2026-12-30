@@ -9,7 +9,13 @@
 
 A cohesive ecosystem of **7 MQL5 Market utilities & indicators (3 Free)**, **3 MIT open-source MQL5 CodeBase indicators (`.mq5`)**, **18 verified `.set` presets**, and **8 illustrated setup manuals** — built with zero DLL imports and zero `WebRequest()` calls.
 
-> **Repository Scope:** This repository contains **only** the 3 open-source CodeBase `.mq5` source files (`open-source-mql5/`), 18 public `.set` preset files (`presets/`), showcase screenshots, and the static GitHub Pages site. Commercial MQL5 Market products are installed exclusively from MQL5 Market.
+> **Repository Scope:** This repository contains **only** the 3 open-source CodeBase `.mq5` source files (`open-source-mql5/`), 18 public `.set` preset files (`presets/`), showcase GIFs/screenshots, the client-side calculator engine (`assets/js/calc-engine.js`), and the static GitHub Pages site. Commercial MQL5 Market products are installed exclusively from MQL5 Market.
+
+## 0. Free Interactive Browser Calculators & Guides (No Sign-Up)
+
+- **[Prop-Firm Daily Drawdown & Consistency Calculator](https://amine3068.github.io/mt5-prop-trading-toolkit/prop-firm-drawdown-calculator.html)** — FTMO `Max(Bal, Eq)` daily loss, Static vs Trailing EOD vs High-Water Equity DD, 30% consistency rule, Kelly sizing & losing-streak odds.
+- **[MT5 Lot Size, Margin Cap & 3-TP Split Calculator](https://amine3068.github.io/mt5-prop-trading-toolkit/mt5-lot-size-calculator.html)** — `XAUUSD`, `US100 (c=1)` vs `USTEC (c=20)`, FX, Silver & BTC with commissions, 1:30 Swing 95% margin cap, spread guard & micro-lot splits.
+- **[Free MT4 <-> MT5 Local Trade Copier Guide & Normalizer](https://amine3068.github.io/mt5-prop-trading-toolkit/mt4-to-mt5-free-trade-copier.html)** — Interactive cross-broker contract normalizer + 4-step zero-DLL `FILE_COMMON` `RLY2` setup guide.
 
 ---
 

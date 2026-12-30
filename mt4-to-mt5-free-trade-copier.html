@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free MT4 to MT5 Local Trade Copier (Zero DLL, Zero WebRequest, RLY2 Bridge)</title>
+  <meta name="description" content="Copy trades natively between MetaTrader 4 and MetaTrader 5 on the same Windows PC or VPS with zero DLLs and zero WebRequest URLs. Interactive cross-broker contract normalizer, MT4 partial-close rebinding, and setup guide." />
+  <link rel="canonical" href="https://amine3068.github.io/mt5-prop-trading-toolkit/mt4-to-mt5-free-trade-copier.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free MT4 to MT5 Local Trade Copier — Zero DLL RLY2 Bridge" />
+  <meta property="og:description" content="Bidirectional MT4&harr;MT5 &amp; MT4&harr;MT4 copying via atomic 50 ms FILE_COMMON IPC with FNV-1a checksums, contract normalization, and automatic MT4 partial-close rebinding." />
+  <meta property="og:url" content="https://amine3068.github.io/mt5-prop-trading-toolkit/mt4-to-mt5-free-trade-copier.html" />
+  <meta property="og:image" content="https://amine3068.github.io/mt5-prop-trading-toolkit/assets/img/rly4_01_mt4_to_mt5_dark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free MT4 to MT5 Local Trade Copier (Zero DLL)" />
+  <meta name="twitter:description" content="Copy between MT4 and MT5 in ~16 ms with zero DLLs, FNV-1a checksum integrity, and interactive cross-broker contract normalizer." />
+  <meta name="twitter:image" content="https://amine3068.github.io/mt5-prop-trading-toolkit/assets/img/rly4_01_mt4_to_mt5_dark.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Cross-Broker MT4/MT5 Copier Lot Normalizer",
+        "url": "https://amine3068.github.io/mt5-prop-trading-toolkit/mt4-to-mt5-free-trade-copier.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "description": "Free interactive calculator comparing naive lot copying vs Risk-Match-SL contract-normalized copying between MT4 and MT5 brokers."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Copy Trades Between MT4 and MT5 Without DLLs",
+        "step": [
+          {"@type": "HowToStep", "position": 1, "name": "Install both Relay terminals on the same PC or VPS", "text": "Install the free Relay MT4 Trade Copier Bridge (222677) on MT4 and Relay Prop Trade Copier (222653) on MT5."},
+          {"@type": "HowToStep", "position": 2, "name": "Load matching channel presets", "text": "Set both Master and Slave to the same Channel ID (e.g., CH1) so both terminals share the same atomic FILE_COMMON bus folder."},
+          {"@type": "HowToStep", "position": 3, "name": "Enable Auto Symbol Mapping & Contract Normalization", "text": "Keep AutoMapSymbols=true and AutoContractScale=true so US100 (c=1) automatically scales to USTEC (c=20) on the slave broker."},
+          {"@type": "HowToStep", "position": 4, "name": "Test on demo, then Arm", "text": "Confirm latency (~14-16 ms), FNV-1a checksum OK, and matched SL risk on a demo trade before arming live or prop accounts."}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Does Relay MT4 Trade Copier Bridge require DLL imports or WebRequest?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both the MT4 bridge and MT5 copier communicate solely through MetaTrader's built-in FILE_COMMON shared folder using atomic .tmp-then-FileMove writes and FNV-1a checksums."}},
+          {"@type": "Question", "name": "Can I copy from MT4 to MT5 AND from MT5 to MT4?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The RLY2 protocol is fully bidirectional: either platform can run as Master or Slave on the same Windows machine or VPS."}},
+          {"@type": "Question", "name": "How does MT4 partial-close rebinding work?", "acceptedAnswer": {"@type": "Answer", "text": "When MT4 partially closes a ticket, MT4 creates a brand-new remainder ticket tagged 'from #<old_ticket>'. Relay detects that comment automatically and rebinds the slave mapping so future SL/TP updates and closes never drift."}},
+          {"@type": "Question", "name": "What happens if the Master broker uses US100 (c=1) and Slave uses USTEC (c=20)?", "acceptedAnswer": {"@type": "Answer", "text": "A naive copier without contract normalization opens 20x the intended risk. Relay normalizes both contract size and equity ratio automatically."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0d1424" stroke="#334155"/>
+          <path d="M8 23L13.5 9h2.2L21 23h-2.5l-1.2-3.4h-5.4L10.7 23H8zm4.6-5.4h3.9l-1.95-5.6-1.95 5.6z" fill="#38bdf8"/>
+          <path d="M19 11h7v2.1h-2.4V23h-2.2v-9.9H19V11z" fill="#10b981"/>
+        </svg>
+        <span>Prop-Firm <span class="hide-sm">MT5 &amp; MT4 </span>Toolkit</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#catalog">Tools (10)</a>
+        <a href="prop-firm-drawdown-calculator.html">DD Calc</a>
+        <a href="mt5-lot-size-calculator.html">Lot Calc</a>
+        <a href="index.html#presets">Presets</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://www.mql5.com/en/users/electron3068/seller" target="_blank" rel="noopener">MQL5 Storefront</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Toolkit</a> <span>/</span> <span>MT4 &harr; MT5 Free Trade Copier Bridge</span></div>
+        <div class="eyebrow">Zero DLL &bull; Zero WebRequest &bull; RLY2 Atomic FILE_COMMON IPC</div>
+        <h1>Copy Trades Between MT4 &amp; MT5 Locally &mdash; Zero DLLs</h1>
+        <p>Most cross-platform copiers require suspicious Windows DLLs or paid cloud relays. The <strong>RLY2 protocol</strong> bridges MetaTrader 4 and MetaTrader 5 directly through atomic 50 ms <code>FILE_COMMON</code> swaps with FNV-1a checksums, contract-size normalization, and automatic MT4 <code>&quot;from #ticket&quot;</code> partial-close rebinding.</p>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:none;padding-top:10px;">
+      <div class="wrap">
+        <div class="calc-shell">
+          <div class="preset-bar" role="group" aria-label="Cross-broker example presets">
+            <button class="pill active" type="button" data-cp="us100_trap">US100 (c=1) &rarr; USTEC (c=20)</button>
+            <button class="pill" type="button" data-cp="gold_match">XAUUSD &rarr; GOLD (Half Equity)</button>
+            <button class="pill" type="button" data-cp="fx_scale">EURUSD &rarr; EURUSD.raw (2&times; Equity)</button>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-panel">
+              <h2>Cross-Broker Copier Lot Normalizer</h2>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="sizingMode">Copier Sizing Mode</label>
+                  <select class="input-ctrl" id="sizingMode">
+                    <option value="RISK_MATCH_SL">Risk-Match-SL (Recommended)</option>
+                    <option value="EQUITY_RATIO">Equity Ratio Normalized</option>
+                    <option value="LOT_MULT">Lot Multiplier (Normalized)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="riskScale">Risk / Lot Scale Factor</label>
+                  <input class="input-ctrl" id="riskScale" type="number" min="0.05" max="100" step="0.05" value="1.0" />
+                </div>
+                <div class="field">
+                  <label for="masterEquity">Master Equity (USD)</label>
+                  <input class="input-ctrl" id="masterEquity" type="number" min="100" step="1000" value="100000" />
+                </div>
+                <div class="field">
+                  <label for="slaveEquity">Slave Equity (USD)</label>
+                  <input class="input-ctrl" id="slaveEquity" type="number" min="100" step="1000" value="50000" />
+                </div>
+                <div class="field">
+                  <label for="masterLots">Master Trade Size (Lots)</label>
+                  <input class="input-ctrl" id="masterLots" type="number" min="0.01" step="0.05" value="10.00" />
+                </div>
+                <div class="field">
+                  <label for="slPoints">Stop Loss Distance (Points)</label>
+                  <input class="input-ctrl" id="slPoints" type="number" min="1" step="10" value="800" />
+                </div>
+                <div class="field">
+                  <label for="masterContractSize">Master Contract Size</label>
+                  <input class="input-ctrl" id="masterContractSize" type="number" min="0.01" step="any" value="1" />
+                </div>
+                <div class="field">
+                  <label for="slaveContractSize">Slave Contract Size</label>
+                  <input class="input-ctrl" id="slaveContractSize" type="number" min="0.01" step="any" value="20" />
+                </div>
+                <div class="field">
+                  <label for="masterPoint">Master Point Size</label>
+                  <input class="input-ctrl" id="masterPoint" type="number" min="0.00001" step="any" value="0.1" />
+                </div>
+                <div class="field">
+                  <label for="slavePoint">Slave Point Size</label>
+                  <input class="input-ctrl" id="slavePoint" type="number" min="0.00001" step="any" value="0.1" />
+                </div>
+                <div class="field full">
+                  <label for="minLotPolicy">Min-Lot Policy (When Computed Lot &lt; 0.01)</label>
+                  <select class="input-ctrl" id="minLotPolicy">
+                    <option value="SKIP">SKIP Trade (Safest for Prop Firms)</option>
+                    <option value="CLAMP">CLAMP to 0.01 Min Lot</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-panel">
+              <h2>Normalized Slave Output vs Naive Copier</h2>
+              <div class="hero-result">
+                <div>
+                  <div class="hero-result-lbl">Relay Normalized Slave Lot</div>
+                  <div class="hero-result-val" id="out-slave-lot">0.25 LOTS</div>
+                </div>
+                <span class="status-pill status-ok" id="out-cp-status">RISK MATCHED</span>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card"><small>Master Dollar / % Risk</small><strong id="out-master-risk">$800 (0.80%)</strong></div>
+                <div class="kpi-card"><small>Slave Dollar / % Risk</small><strong id="out-slave-risk">$400 (0.80%)</strong></div>
+                <div class="kpi-card"><small>Contract Ratio (M / S)</small><strong id="out-cratio">0.050&times;</strong></div>
+                <div class="kpi-card"><small>Equity Ratio (S / M)</small><strong id="out-eratio">0.500&times;</strong></div>
+              </div>
+
+              <div class="alert-line danger" id="out-naive-warn">Naive copier (no contract norm) would open 5.00 LOTS = 16.00% risk (20.0&times; over-risked!).</div>
+              <div class="copy-row">
+                <a class="btn btn-primary btn-sm" href="https://www.mql5.com/en/market/product/222677" target="_blank" rel="noopener">Get Free MT4 Bridge &rarr;</a>
+                <a class="btn btn-ghost btn-sm" href="mt5-lot-size-calculator.html">Full MT5 Lot Calc</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Live Animated Demos &amp; Official MQL5 Downloads</h2>
+            <p class="section-sub">Pair the free MT4 Bridge with Relay MT5 Prop Copier for full bidirectional MT4&harr;MT5 and multi-account MT5&harr;MT5 execution.</p>
+          </div>
+        </div>
+        <div class="bridge-grid">
+          <div class="bridge-card">
+            <img class="demo-gif" src="assets/gif/relay_mt4_demo.gif" alt="Relay MT4 Trade Copier Bridge animated RLY2 MT4-MT5 demo" width="1100" height="620" loading="lazy" />
+            <div class="tag-row">
+              <span class="tag tag-free">Free Market</span>
+              <span class="tag tag-live">Live Demo</span>
+              <span class="tag">MT4 Utility</span>
+            </div>
+            <h3>Relay MT4 Trade Copier Bridge (222677)</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.88rem;">100% free standalone MT4&harr;MT4 copier OR native bidirectional MT4&harr;MT5 bridge. Includes automatic <code>&quot;from #ticket&quot;</code> remainder tracking, spread/drift guards, and daily DD lockout.</p>
+            <div class="widget-wrap">
+              <div class="widget-box">
+                <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222677" title="Download Relay MT4 Trade Copier Bridge from MQL5 Market">
+                  <img src="https://www.mql5.com/en/market/widget/222677/mid?f=1&amp;fw=html" alt="Relay MT4 Trade Copier Bridge MQL5 Market widget" width="400" height="60" />
+                </a>
+              </div>
+              <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-ghost btn-sm" href="presets/222677/Relay_MT4_Master_to_MT5_CH1.set" download>MT4 Master .set</a>
+              <a class="btn btn-ghost btn-sm" href="presets/222677/Relay_MT4_Slave_from_MT5_PropSafe.set" download>MT4 Slave .set</a>
+            </div>
+          </div>
+
+          <div class="bridge-card">
+            <img class="demo-gif" src="assets/gif/relay_mt5_demo.gif" alt="Relay Prop Trade Copier MT5 animated IPC demo" width="1100" height="620" loading="lazy" />
+            <div class="tag-row">
+              <span class="tag tag-pro">Pro Suite</span>
+              <span class="tag tag-live">Live Demo</span>
+              <span class="tag">MT5 Utility</span>
+            </div>
+            <h3>Relay Prop Trade Copier (222653)</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.88rem;">Multi-account MT5&harr;MT5 &amp; MT4&harr;MT5 copier featuring Risk-Match-SL sizing, 3-tier auto symbol mapper, FTMO pass-target lockout, and non-blocking execution jitter hygiene.</p>
+            <div class="widget-wrap">
+              <div class="widget-box">
+                <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222653" title="Download Relay Prop Trade Copier from MQL5 Market">
+                  <img src="https://www.mql5.com/en/market/widget/222653/mid?f=1&amp;fw=html" alt="Relay Prop Trade Copier MQL5 Market widget" width="400" height="60" />
+                </a>
+              </div>
+              <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-ghost btn-sm" href="presets/222653/Relay_MT5_Master_CH1_Fast50ms.set" download>MT5 Master .set</a>
+              <a class="btn btn-ghost btn-sm" href="presets/222653/Relay_MT5_Slave_FTMO_RiskMatchSL.set" download>FTMO Slave .set</a>
+              <a class="btn btn-ghost btn-sm" href="presets/222653/Relay_MT5_Slave_MultiAccount_Hygiene.set" download>Hygiene .set</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><h2>4-Step Local MT4 &harr; MT5 Setup (Zero DLLs)</h2></div></div>
+        <div class="seo-prose">
+          <div class="prose-box">
+            <h3>1. Install on Same PC or VPS</h3>
+            <p>Both terminals share Windows&rsquo; native <code>%APPDATA%\MetaQuotes\Terminal\Common\Files\relay_bus</code> directory automatically. No firewall rules, no ports, no DLL flags required.</p>
+          </div>
+          <div class="prose-box">
+            <h3>2. Match Channel ID (<code>CH1</code>)</h3>
+            <p>Load the <strong>Master</strong> preset on the signal account and the <strong>Slave</strong> preset on each receiving terminal. Every snapshot uses atomic <code>.tmp</code>-then-<code>FileMove</code> swaps + 32-bit FNV-1a checksums.</p>
+          </div>
+          <div class="prose-box">
+            <h3>3. Verify Symbol &amp; Contract Scale</h3>
+            <p>Open the <strong>RISK &amp; MAP</strong> tab to confirm automatic alias resolution (e.g., <code>XAUUSD &rarr; GOLD.pro</code>, <code>US100 &rarr; USTEC.cash</code>) and exact contract-size normalization before going live.</p>
+          </div>
+          <div class="prose-box">
+            <h3>4. Demo Check &rarr; Arm Live</h3>
+            <p>Place one tiny demo trade and verify 14&ndash;16 ms latency, SL/TP sync, partial-close rebinding, and prop DD status. Read the <a href="https://www.mql5.com/en/blogs/post/787327" target="_blank" rel="noopener">illustrated MT4&harr;MT5 manual</a> for edge-case tips.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><h2>Frequently Asked Questions</h2></div></div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does Relay require enabling &ldquo;Allow DLL imports&rdquo; or WebRequest?</summary>
+            <p>Never. Both Relay MT4 Bridge and Relay MT5 stay 100% sandbox-safe with zero DLL imports, zero WebRequest URLs, and zero blocking <code>Sleep()</code> calls.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why is MT4 <code>&quot;from #ticket&quot;</code> partial-close rebinding so important?</summary>
+            <p>Unlike MT5 hedging tickets, MT4 destroys the original ticket on every partial close and creates a new remainder ticket carrying <code>from #123456</code> in its comment. Relay detects that link automatically so subsequent SL moves and final closes never orphan trades.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I run multiple slaves on different prop firms at once?</summary>
+            <p>Yes. Each slave keeps its own independent equity ratio, contract normalizer, daily DD anchor, pass-target lockout, and optional execution delay/jitter hygiene.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if the Master terminal disconnects or crashes?</summary>
+            <p>Slaves run a wrap-safe 32-bit heartbeat watchdog and execute your chosen offline policy (<code>KEEP SL/TP</code> or <code>FLATTEN COPIED</code>) instead of leaving orphaned risk.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Aminou Tcha Abi (electron3068)</strong> &mdash; Independent MQL5 &amp; MT4 Developer<br />
+          <span>Client-side calculation engine (<code>assets/js/calc-engine.js</code>) licensed under MIT.</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <a href="index.html">All 10 Tools</a>
+          <a href="prop-firm-drawdown-calculator.html">Prop DD Calculator</a>
+          <a href="mt5-lot-size-calculator.html">MT5 Lot Calculator</a>
+          <a href="https://www.mql5.com/en/users/electron3068/seller" target="_blank" rel="noopener">MQL5 Storefront</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Risk Disclaimer: Trading leveraged CFDs carries high risk of loss. Trade copiers execute instructions based on local terminal states and broker execution conditions; slippage and broker-specific rules apply. Always verify setups on demo accounts first.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/calc-engine.js"></script>
+  <script>
+    (function () {
+      const E = window.PropCalcEngine;
+      const $ = (id) => document.getElementById(id);
+
+      const PRESETS = {
+        us100_trap: { sizingMode: "RISK_MATCH_SL", riskScale: 1.0, masterEquity: 100000, slaveEquity: 50000, masterLots: 10.0, slPoints: 800, masterContractSize: 1, slaveContractSize: 20, masterPoint: 0.1, slavePoint: 0.1 },
+        gold_match: { sizingMode: "RISK_MATCH_SL", riskScale: 1.0, masterEquity: 100000, slaveEquity: 50000, masterLots: 0.50, slPoints: 850, masterContractSize: 100, slaveContractSize: 100, masterPoint: 0.01, slavePoint: 0.01 },
+        fx_scale:   { sizingMode: "EQUITY_RATIO",  riskScale: 1.0, masterEquity: 50000,  slaveEquity: 100000, masterLots: 1.00, slPoints: 200, masterContractSize: 100000, slaveContractSize: 100000, masterPoint: 0.00001, slavePoint: 0.00001 }
+      };
+
+      const ids = ["sizingMode", "riskScale", "masterEquity", "slaveEquity", "masterLots", "slPoints",
+                   "masterContractSize", "slaveContractSize", "masterPoint", "slavePoint", "minLotPolicy"];
+
+      function applyPreset(k) {
+        const p = PRESETS[k];
+        if (!p) return;
+        Object.keys(p).forEach((id) => { $(id).value = p[id]; });
+        document.querySelectorAll(".preset-bar .pill").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-cp") === k);
+        });
+        update();
+      }
+
+      function update() {
+        const params = {};
+        ids.forEach((id) => { params[id] = $(id).value; });
+        const r = E.computeCopierNormalization(params);
+
+        $("out-slave-lot").textContent = r.skippedMin ? "SKIPPED" : `${r.slaveLots.toFixed(r.volDigits)} LOTS`;
+        const st = $("out-cp-status");
+        if (r.skippedMin) {
+          st.className = "status-pill status-warn";
+          st.textContent = "SKIPPED (< MIN LOT)";
+        } else if (r.clampedMin) {
+          st.className = "status-pill status-warn";
+          st.textContent = "CLAMPED 0.01";
+        } else {
+          st.className = "status-pill status-ok";
+          st.textContent = "RISK MATCHED";
+        }
+
+        $("out-master-risk").textContent = `$${Math.round(r.masterRiskUsd).toLocaleString("en-US")} (${r.masterRiskPct.toFixed(2)}%)`;
+        $("out-slave-risk").textContent = `$${Math.round(r.slaveRiskUsd).toLocaleString("en-US")} (${r.slaveRiskPct.toFixed(2)}%)`;
+        $("out-cratio").textContent = `${r.contractRatio.toFixed(3)}\u00d7`;
+        $("out-eratio").textContent = `${r.equityRatio.toFixed(3)}\u00d7`;
+
+        const nw = $("out-naive-warn");
+        if (r.naiveMultiplier > 1.25 || r.naiveMultiplier < 0.8) {
+          nw.className = "alert-line danger";
+          nw.textContent = `Without contract normalization, a naive copier sends ${r.naiveLots.toFixed(2)} LOTS = ${r.naiveRiskPct.toFixed(2)}% risk (${r.naiveMultiplier.toFixed(1)}\u00d7 mismatch!).`;
+        } else {
+          nw.className = "alert-line ok";
+          nw.textContent = `Master and slave share identical contract specs — naive and normalized lots match (${r.slaveLots.toFixed(2)} LOTS).`;
+        }
+      }
+
+      document.querySelectorAll(".preset-bar .pill").forEach((b) => {
+        b.addEventListener("click", () => applyPreset(b.getAttribute("data-cp")));
+      });
+      ids.forEach((id) => {
+        $(id).addEventListener("input", update);
+        $(id).addEventListener("change", update);
+      });
+
+      applyPreset("us100_trap");
+    })();
+  </script>
+</body>
+</html>

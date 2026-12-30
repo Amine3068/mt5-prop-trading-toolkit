@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free MT5 Lot Size Calculator (Gold XAUUSD, US100 vs USTEC c=20, Margin Cap &amp; 3-TP Split)</title>
+  <meta name="description" content="Free no-signup MetaTrader 5 position size calculator for XAUUSD, US100 (c=1), USTEC (c=20), US30, GER40, Forex, XAGUSD, and BTCUSD with commission accounting, 1:30 Swing 95% margin cap, spread guard, and micro-lot safe 3-TP split." />
+  <link rel="canonical" href="https://amine3068.github.io/mt5-prop-trading-toolkit/mt5-lot-size-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free MT5 Lot Size Calculator — Gold, Indices, Margin Cap &amp; 3-TP Split" />
+  <meta property="og:description" content="Exact MT5 position sizing accounting for commissions, broker contract sizes (US100 c=1 vs USTEC c=20), 1:30 margin caps, and micro-lot safe multi-TP splits." />
+  <meta property="og:url" content="https://amine3068.github.io/mt5-prop-trading-toolkit/mt5-lot-size-calculator.html" />
+  <meta property="og:image" content="https://amine3068.github.io/mt5-prop-trading-toolkit/assets/img/qr_01_dark_gold_mkt.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free MT5 Lot Size Calculator (XAUUSD, Indices &amp; FX)" />
+  <meta name="twitter:description" content="Instant browser calculator with commissions, 95% margin cap, spread % of SL guard, and 1-3 TP split — zero sign-up." />
+  <meta name="twitter:image" content="https://amine3068.github.io/mt5-prop-trading-toolkit/assets/img/qr_01_dark_gold_mkt.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "MT5 Multi-Asset Lot Size & Margin Cap Calculator",
+        "url": "https://amine3068.github.io/mt5-prop-trading-toolkit/mt5-lot-size-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "description": "Free MT5 lot size calculator with commission drag, 1:30 Swing 95% margin cap, contract-size awareness (US100 c=1 vs USTEC c=20), and micro-lot safe 1-3 TP splits."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "How do you calculate MT5 lot size for Gold (XAUUSD)?", "acceptedAnswer": {"@type": "Answer", "text": "Standard XAUUSD contracts are 100 troy ounces. At point size 0.01, each point equals $1.00 per 1.00 lot (or $100 per $1 price move). Divide your dollar risk budget by (SL Points x $1.00 + Round-Trip Commission/Lot), then floor down to the broker volume step (0.01)."}},
+          {"@type": "Question", "name": "Why is US100 (c=1) 20x different from USTEC (c=20)?", "acceptedAnswer": {"@type": "Answer", "text": "Some brokers define Nasdaq 100 CFD contract size as 1 ($0.10/point/lot) while others define it as 20 ($2.00/point/lot). Using the wrong contract assumption risks 20x more than intended — always verify Contract Size inside MT5 Specification."}},
+          {"@type": "Question", "name": "Why include round-trip commission in position sizing?", "acceptedAnswer": {"@type": "Answer", "text": "On tight intraday stops (e.g., 100 points on XAUUSD), a $7/lot round-trip commission adds 7% extra loss on top of your SL. Ignoring commission causes systematic oversizing on scalping setups."}},
+          {"@type": "Question", "name": "What does the 95% Margin Cap prevent on FTMO Swing 1:30 accounts?", "acceptedAnswer": {"@type": "Answer", "text": "Low leverage (1:30) requires ~$8,933 margin per 1.00 lot of XAUUSD near $2,680. Capping required margin at 95% prevents rejected orders or instant margin calls on tight-stop trades."}},
+          {"@type": "Question", "name": "How can I drag SL/TP lines and calculate lots directly on my MT5 chart?", "acceptedAnswer": {"@type": "Answer", "text": "Install QuickRisk Visual Lot Calculator (Free on MQL5 Market) for real-time draggable Entry/SL/TP zones, automatic commission reading, 95% margin capping, multi-TP splitting, and zero DLL imports."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0d1424" stroke="#334155"/>
+          <path d="M8 23L13.5 9h2.2L21 23h-2.5l-1.2-3.4h-5.4L10.7 23H8zm4.6-5.4h3.9l-1.95-5.6-1.95 5.6z" fill="#38bdf8"/>
+          <path d="M19 11h7v2.1h-2.4V23h-2.2v-9.9H19V11z" fill="#10b981"/>
+        </svg>
+        <span>Prop-Firm <span class="hide-sm">MT5 &amp; MT4 </span>Toolkit</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#catalog">Tools (10)</a>
+        <a href="prop-firm-drawdown-calculator.html">DD Calc</a>
+        <a href="mt4-to-mt5-free-trade-copier.html">MT4&harr;MT5 Copier</a>
+        <a href="index.html#presets">Presets</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://www.mql5.com/en/users/electron3068/seller" target="_blank" rel="noopener">MQL5 Storefront</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Toolkit</a> <span>/</span> <span>MT5 Position Size &amp; Lot Calculator</span></div>
+        <div class="eyebrow">Free Browser Tool &bull; Commissions &bull; 95% Margin Cap &bull; 3-TP Split</div>
+        <h1>MT5 Multi-Asset Position Size &amp; Lot Calculator</h1>
+        <p>Calculate exact MT5 lot sizes across Gold (<code>XAUUSD</code>), indices (<code>US100 c=1</code> vs <code>USTEC c=20</code>, <code>US30</code>, <code>GER40</code>), FX majors, Silver, and Bitcoin &mdash; factoring round-trip commission, 1:30 Swing margin caps, spread-to-SL guards, and micro-lot safe 1&ndash;3 TP splits.</p>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:none;padding-top:10px;">
+      <div class="wrap">
+        <div class="calc-shell">
+          <div class="preset-bar" role="group" aria-label="Instrument presets" id="inst-presets"></div>
+          <p class="preset-note" id="inst-note"></p>
+
+          <div class="calc-grid">
+            <div class="calc-panel">
+              <h2>Trade &amp; Broker Specification</h2>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="accountBalance">Account Balance (USD)</label>
+                  <input class="input-ctrl" id="accountBalance" type="number" min="10" step="500" value="10000" />
+                </div>
+                <div class="field">
+                  <label for="riskMode">Risk Mode</label>
+                  <select class="input-ctrl" id="riskMode">
+                    <option value="PCT">% of Balance</option>
+                    <option value="FIXED_USD">Fixed USD ($)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="riskValue" id="risk-val-label">Risk per Trade (%)</label>
+                  <input class="input-ctrl" id="riskValue" type="number" min="0.01" step="0.25" value="1.0" />
+                </div>
+                <div class="field">
+                  <label for="direction">Direction</label>
+                  <select class="input-ctrl" id="direction">
+                    <option value="BUY">BUY (Long)</option>
+                    <option value="SELL">SELL (Short)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="entryPrice">Entry Price</label>
+                  <input class="input-ctrl" id="entryPrice" type="number" step="any" value="2680.00" />
+                </div>
+                <div class="field">
+                  <label for="slPoints">Stop Loss Distance (Points)</label>
+                  <input class="input-ctrl" id="slPoints" type="number" min="1" step="10" value="850" />
+                </div>
+                <div class="field">
+                  <label for="rrMultiple">Target R:R Multiple</label>
+                  <input class="input-ctrl" id="rrMultiple" type="number" min="0.1" max="50" step="0.1" value="2.0" />
+                </div>
+                <div class="field">
+                  <label>Multi-TP Split</label>
+                  <div class="seg-row" id="split-row">
+                    <button class="pill active" type="button" data-split="1">1 TP</button>
+                    <button class="pill" type="button" data-split="2">2 TP</button>
+                    <button class="pill" type="button" data-split="3">3 TP</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="contractSize">Contract Size</label>
+                  <input class="input-ctrl" id="contractSize" type="number" min="0.01" step="any" value="100" />
+                </div>
+                <div class="field">
+                  <label for="tickValuePerPoint">$ Value / Point / 1.00 Lot</label>
+                  <input class="input-ctrl" id="tickValuePerPoint" type="number" min="0.0001" step="any" value="1.0" />
+                </div>
+                <div class="field">
+                  <label for="commissionPerLot">Round-Trip Comm / Lot ($)</label>
+                  <input class="input-ctrl" id="commissionPerLot" type="number" min="0" step="0.5" value="7.0" />
+                </div>
+                <div class="field">
+                  <label for="spreadPoints">Current Spread (Points)</label>
+                  <input class="input-ctrl" id="spreadPoints" type="number" min="0" step="1" value="18" />
+                </div>
+                <div class="field">
+                  <label for="leverage">Account Leverage (1:X)</label>
+                  <input class="input-ctrl" id="leverage" type="number" min="1" max="2000" step="1" value="30" />
+                </div>
+                <div class="field">
+                  <label for="marginCapPct">Free Margin Cap (%)</label>
+                  <input class="input-ctrl" id="marginCapPct" type="number" min="5" max="100" step="5" value="95" />
+                </div>
+                <div class="field">
+                  <label for="openRiskPct">Current Open Risk (%)</label>
+                  <input class="input-ctrl" id="openRiskPct" type="number" min="0" max="100" step="0.25" value="0" />
+                </div>
+                <div class="field">
+                  <label for="maxPortfolioRiskPct">Portfolio Risk Cap (%)</label>
+                  <input class="input-ctrl" id="maxPortfolioRiskPct" type="number" min="0" max="100" step="0.5" value="4.0" />
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-panel">
+              <h2>Exact MT5 Lot Plan</h2>
+              <div class="hero-result">
+                <div>
+                  <div class="hero-result-lbl" id="lot-hero-lbl">Recommended Position Size</div>
+                  <div class="hero-result-val" id="out-lots">0.11 LOTS</div>
+                </div>
+                <span class="status-pill status-ok" id="out-lot-status">STOPS &amp; MARGIN OK</span>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card"><small>Actual Risk (Inc. Comm)</small><strong id="out-risk">-$94.27 (0.94%)</strong></div>
+                <div class="kpi-card"><small>Net Reward (Full TP)</small><strong id="out-reward">+$186.23 (1:1.98)</strong></div>
+                <div class="kpi-card"><small>SL Price / TP Price</small><strong id="out-levels">2671.50 / 2697.00</strong></div>
+                <div class="kpi-card"><small>Required Margin</small><strong id="out-margin">$983 (9.8%)</strong></div>
+                <div class="kpi-card"><small>Commission Total</small><strong id="out-comm">$0.77</strong></div>
+                <div class="kpi-card"><small>Spread % of SL</small><strong id="out-spread-pct">2.1%</strong></div>
+              </div>
+
+              <div class="table-wrap" style="margin-top:6px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Leg</th>
+                      <th>Lots</th>
+                      <th>Target</th>
+                      <th>R</th>
+                      <th>Net P/L</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tp-body"></tbody>
+                </table>
+              </div>
+
+              <div class="alert-line ok" id="out-guard-msg">All guards passed: margin safe, spread healthy, portfolio cap OK.</div>
+
+              <div class="copy-row">
+                <button class="btn btn-primary btn-sm" type="button" id="btn-copy">Copy MT5 Lot Plan</button>
+                <a class="btn btn-ghost btn-sm" href="prop-firm-drawdown-calculator.html">Check Daily DD Buffer &rarr;</a>
+                <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Skip Typing Numbers &mdash; Drag SL/TP Right on Your MT5 Chart</h2>
+            <p class="section-sub">Both tools read exact broker <code>OrderCalcProfit()</code>, commissions, and free margin directly inside MetaTrader 5 with zero DLLs.</p>
+          </div>
+        </div>
+        <div class="bridge-grid">
+          <div class="bridge-card">
+            <img class="demo-gif" src="assets/gif/quickrisk_demo.gif" alt="QuickRisk Visual Lot Calculator animated XAUUSD M15 demo" width="1100" height="620" loading="lazy" />
+            <div class="tag-row">
+              <span class="tag tag-free">Free Market</span>
+              <span class="tag tag-live">Live Demo</span>
+              <span class="tag">MT5 Utility</span>
+            </div>
+            <h3>QuickRisk Visual Lot Calculator v1.10</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.88rem;">100% free draggable Entry/SL/TP zones, automatic commission &amp; swap deduction, 95% margin cap, 1&ndash;3 TP split, Auto-BE, and hotkeys (<code>Shift+B/M/A/Z/E</code>).</p>
+            <div class="widget-wrap">
+              <div class="widget-box">
+                <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222576" title="Download QuickRisk Visual Lot Calculator from MQL5 Market">
+                  <img src="https://www.mql5.com/en/market/widget/222576/mid?f=1&amp;fw=html" alt="QuickRisk Visual Lot Calculator MQL5 Market widget" width="400" height="60" />
+                </a>
+              </div>
+              <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-ghost btn-sm" href="presets/222576/QuickRisk_PropFirm_0.5pct_AutoBE.set" download>Prop 0.5% .set</a>
+              <a class="btn btn-ghost btn-sm" href="presets/222576/QuickRisk_Standard_1pct_Light.set" download>Standard 1% .set</a>
+            </div>
+          </div>
+
+          <div class="bridge-card">
+            <img class="demo-gif" src="assets/gif/caliber_demo.gif" alt="Caliber Trade Manager Pro animated OCO, Trail, Stealth, Prop demo" width="1100" height="620" loading="lazy" />
+            <div class="tag-row">
+              <span class="tag tag-pro">Pro Suite</span>
+              <span class="tag tag-live">Live Demo</span>
+              <span class="tag">MT5 Utility</span>
+            </div>
+            <h3>Caliber Trade Manager Pro</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.88rem;">Upgrade to visual OCO breakout brackets, 6 monotonic trailing modes (Points, ATR, N-Bar, EMA, R-Step), 3-stage auto partial closes, and Stealth virtual SL/TP + catastrophe hard SL.</p>
+            <div class="widget-wrap">
+              <div class="widget-box">
+                <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222587" title="Download Caliber Trade Manager Pro from MQL5 Market">
+                  <img src="https://www.mql5.com/en/market/widget/222587/mid?f=1&amp;fw=html" alt="Caliber Trade Manager Pro MQL5 Market widget" width="400" height="60" />
+                </a>
+              </div>
+              <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-ghost btn-sm" href="presets/222587/Caliber_PropFirm_0.5pct_AutoBE_FTMO.set" download>FTMO 0.5% .set</a>
+              <a class="btn btn-ghost btn-sm" href="presets/222587/Caliber_Scalper_1pct_ATR_Trail_3TP.set" download>ATR Trail 3TP .set</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><h2>Frequently Asked Questions</h2></div></div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do you calculate MT5 lot size for Gold (XAUUSD)?</summary>
+            <p>Standard XAUUSD is 100 troy ounces per lot. With point size <code>0.01</code>, one point equals <code>$1.00</code> per 1.00 lot (<code>$100</code> per <code>$1</code> move). Divide your dollar risk budget by <code>(SL Points &times; $1.00 + Round-Trip Commission/Lot)</code>, then floor down to <code>0.01</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why is US100 (c=1) 20&times; different from USTEC (c=20)?</summary>
+            <p>Click both preset pills above to see the difference instantly: <code>US100 (c=1)</code> risks <code>$0.10/pt/lot</code>, while <code>USTEC (c=20)</code> risks <code>$2.00/pt/lot</code>. Mixing these up between prop firms can instantly blow a daily loss limit.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why include round-trip commission in position sizing?</summary>
+            <p>A <code>$7/lot</code> commission on a tight 100-point Gold stop adds 7% to your true stop-out cost. Accounting for it upfront keeps actual losses inside your exact planned risk %.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does the 95% Margin Cap prevent on 1:30 Swing accounts?</summary>
+            <p>On 1:30 leverage near <code>$2,680</code>, each 1.00 lot of XAUUSD consumes <code>~$8,933</code> of margin. If a tight stop suggests more lots than your free margin can carry, the cap clamps size cleanly to avoid order rejections.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I compute lots directly from my live broker specifications?</summary>
+            <p>Yes &mdash; download the free <a href="https://www.mql5.com/en/market/product/222576" target="_blank" rel="noopener">QuickRisk Visual Lot Calculator</a> from MQL5 Market to pull exact live ticks, swaps, commissions, and stop levels directly inside MT5.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Aminou Tcha Abi (electron3068)</strong> &mdash; Independent MQL5 &amp; MT4 Developer<br />
+          <span>Client-side calculation engine (<code>assets/js/calc-engine.js</code>) licensed under MIT.</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <a href="index.html">All 10 Tools</a>
+          <a href="prop-firm-drawdown-calculator.html">Prop DD Calculator</a>
+          <a href="mt4-to-mt5-free-trade-copier.html">MT4&harr;MT5 Copier</a>
+          <a href="https://www.mql5.com/en/users/electron3068/seller" target="_blank" rel="noopener">MQL5 Storefront</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Risk Disclaimer: Non-USD cross pairs and CFDs (e.g., USDJPY, GER40) use approximate USD tick values in this web estimator. Always verify exact contract specifications inside MetaTrader 5 (<em>Market Watch &rarr; Specification</em>) before placing live trades.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/calc-engine.js"></script>
+  <script>
+    (function () {
+      const E = window.PropCalcEngine;
+      const $ = (id) => document.getElementById(id);
+      const fmtMoney = (v, sign = false) => {
+        const s = v < 0 ? "-$" : (sign && v > 0 ? "+$" : "$");
+        return s + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+
+      let curKey = "XAUUSD";
+      let splitCount = 1;
+      let lastPlan = "";
+
+      const bar = $("inst-presets");
+      Object.values(E.INSTRUMENT_PRESETS).forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill" + (p.id === curKey ? " active" : "");
+        b.textContent = p.label;
+        b.setAttribute("data-inst", p.id);
+        b.addEventListener("click", () => selectInst(p.id));
+        bar.appendChild(b);
+      });
+
+      function selectInst(key) {
+        const p = E.INSTRUMENT_PRESETS[key];
+        if (!p) return;
+        curKey = key;
+        $("entryPrice").value = p.entryPrice;
+        $("slPoints").value = p.slPoints;
+        $("rrMultiple").value = p.rrMultiple;
+        $("contractSize").value = p.contractSize;
+        $("tickValuePerPoint").value = p.tickValuePerPoint;
+        $("commissionPerLot").value = p.commissionPerLot;
+        $("spreadPoints").value = p.spreadPoints;
+        $("leverage").value = p.leverage;
+        $("inst-note").textContent = `${p.desc} — point=${p.point}, default 1:${p.leverage} leverage, $${p.tickValuePerPoint}/pt/lot.`;
+        bar.querySelectorAll(".pill").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-inst") === key);
+        });
+        update();
+      }
+
+      function update() {
+        const preset = E.INSTRUMENT_PRESETS[curKey];
+        const rMode = $("riskMode").value;
+        $("risk-val-label").textContent = rMode === "FIXED_USD" ? "Risk per Trade (USD)" : "Risk per Trade (%)";
+
+        const r = E.computeMt5PositionSize({
+          accountBalance: $("accountBalance").value,
+          riskMode: rMode,
+          riskValue: $("riskValue").value,
+          direction: $("direction").value,
+          entryPrice: $("entryPrice").value,
+          contractSize: $("contractSize").value,
+          digits: preset.digits,
+          point: preset.point,
+          tickValuePerPoint: $("tickValuePerPoint").value,
+          slPoints: $("slPoints").value,
+          rrMultiple: $("rrMultiple").value,
+          leverage: $("leverage").value,
+          notionalPerLotUsd: preset.notionalPerLotUsd || 0,
+          marginCapPct: $("marginCapPct").value,
+          commissionPerLot: $("commissionPerLot").value,
+          spreadPoints: $("spreadPoints").value,
+          openRiskPct: $("openRiskPct").value,
+          maxPortfolioRiskPct: $("maxPortfolioRiskPct").value,
+          splitCount: splitCount,
+          volMin: preset.volMin,
+          volStep: preset.volStep,
+          volMax: preset.volMax
+        });
+
+        $("out-lots").textContent = r.belowMinLot ? "0.00 LOTS" : `${r.finalLots.toFixed(r.volDigits)} LOTS`;
+        $("lot-hero-lbl").textContent = r.marginCapped ? "Margin-Capped Position Size" : "Recommended Position Size";
+
+        const st = $("out-lot-status");
+        if (r.belowMinLot || r.portfolioCapBreached) {
+          st.className = "status-pill status-danger";
+          st.textContent = r.belowMinLot ? "BELOW MIN LOT" : "PORTF CAP EXCEEDED";
+        } else if (r.marginCapped || r.spreadWarning) {
+          st.className = "status-pill status-warn";
+          st.textContent = r.marginCapped ? "MARGIN CAPPED" : "HIGH SPREAD / SL";
+        } else {
+          st.className = "status-pill status-ok";
+          st.textContent = "STOPS & MARGIN OK";
+        }
+
+        $("out-risk").textContent = `${fmtMoney(-r.actualRiskUsd)} (${r.actualRiskPct.toFixed(2)}%)`;
+        $("out-reward").textContent = `${fmtMoney(r.netRewardUsd, true)} (1:${r.netRr.toFixed(2)})`;
+        $("out-levels").textContent = `${r.slPrice.toFixed(preset.digits)} / ${r.tpPrice.toFixed(preset.digits)}`;
+        $("out-margin").textContent = `$${Math.round(r.marginReqUsd).toLocaleString("en-US")} (${r.marginUsedPct.toFixed(1)}%)`;
+        $("out-comm").textContent = fmtMoney(r.commissionUsd);
+        $("out-spread-pct").textContent = `${r.spreadPctOfSl.toFixed(1)}%`;
+
+        const tb = $("tp-body");
+        tb.innerHTML = "";
+        if (r.tpSplits.length === 0) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td colspan="5" style="color:var(--muted);">Increase risk budget or tighten SL to meet broker minimum lot (${preset.volMin}).</td>`;
+          tb.appendChild(tr);
+        } else {
+          r.tpSplits.forEach((leg) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td><strong>${leg.label}</strong></td><td><code>${leg.lots.toFixed(r.volDigits)} L</code> (${Math.round(leg.pctOfTotal)}%)</td><td><code>${leg.targetPrice.toFixed(preset.digits)}</code></td><td>${leg.rMultiple.toFixed(2)}R</td><td style="color:#6ee7b7;">${fmtMoney(leg.netRewardUsd, true)}</td>`;
+            tb.appendChild(tr);
+          });
+        }
+
+        const msg = $("out-guard-msg");
+        const notes = [];
+        if (r.belowMinLot) notes.push(`Calculated lot is below broker minimum (${preset.volMin}).`);
+        if (r.portfolioCapBreached) notes.push(`Portfolio risk (${r.portfolioRiskAfterPct.toFixed(2)}%) exceeds cap (${$("maxPortfolioRiskPct").value}%).`);
+        if (r.marginCapped) notes.push(`Raw size (${r.rawLots.toFixed(2)} L) exceeded free margin cap — clamped to ${r.marginCapLots.toFixed(2)} L.`);
+        if (r.spreadWarning) notes.push(`Spread is ${r.spreadPctOfSl.toFixed(1)}% of SL (>15% warning threshold).`);
+
+        if (notes.length === 0) {
+          msg.className = "alert-line ok";
+          msg.textContent = `All guards passed: portfolio risk ${r.portfolioRiskAfterPct.toFixed(2)}% / ${$("maxPortfolioRiskPct").value}%, spread healthy, margin safe.`;
+        } else {
+          msg.className = (r.belowMinLot || r.portfolioCapBreached) ? "alert-line danger" : "alert-line warn";
+          msg.textContent = notes.join(" ");
+        }
+
+        lastPlan = [
+          `MT5 Lot Plan — ${preset.label} (${r.direction})`,
+          `Size: ${r.finalLots.toFixed(r.volDigits)} lots | Risk: ${fmtMoney(-r.actualRiskUsd)} (${r.actualRiskPct.toFixed(2)}%) inc. ${fmtMoney(r.commissionUsd)} comm`,
+          `Entry: ${Number($("entryPrice").value).toFixed(preset.digits)} | SL: ${r.slPrice.toFixed(preset.digits)} | TP: ${r.tpPrice.toFixed(preset.digits)} (Net 1:${r.netRr.toFixed(2)})`,
+          `Margin: $${Math.round(r.marginReqUsd)} (${r.marginUsedPct.toFixed(1)}%) | Spread/SL: ${r.spreadPctOfSl.toFixed(1)}%`,
+          r.tpSplits.length > 1 ? ("Split: " + r.tpSplits.map((x) => `${x.label} ${x.lots.toFixed(r.volDigits)}L @ ${x.targetPrice.toFixed(preset.digits)}`).join(" | ")) : ""
+        ].filter(Boolean).join("\n");
+      }
+
+      document.querySelectorAll("#split-row .pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          splitCount = Number(b.getAttribute("data-split"));
+          document.querySelectorAll("#split-row .pill").forEach((x) => x.classList.toggle("active", x === b));
+          update();
+        });
+      });
+
+      ["accountBalance", "riskMode", "riskValue", "direction", "entryPrice", "slPoints", "rrMultiple",
+       "contractSize", "tickValuePerPoint", "commissionPerLot", "spreadPoints", "leverage",
+       "marginCapPct", "openRiskPct", "maxPortfolioRiskPct"].forEach((id) => {
+        $(id).addEventListener("input", update);
+        $(id).addEventListener("change", update);
+      });
+
+      $("btn-copy").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(lastPlan);
+          $("copy-feedback").textContent = "Copied lot plan!";
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = lastPlan;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          $("copy-feedback").textContent = "Copied lot plan!";
+        }
+        setTimeout(() => { $("copy-feedback").textContent = ""; }, 2500);
+      });
+
+      selectInst("XAUUSD");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Prop-Firm Daily Drawdown &amp; Consistency Calculator (FTMO, Trailing EOD &amp; Equity) | MT5 Toolkit</title>
+  <meta name="description" content="Free no-signup prop-firm drawdown calculator supporting FTMO Max(Balance, Equity) daily loss, Static vs Trailing EOD vs High-Water Equity max DD, 30% consistency rule, consecutive-loss survival, and Kelly risk metrics." />
+  <link rel="canonical" href="https://amine3068.github.io/mt5-prop-trading-toolkit/prop-firm-drawdown-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Prop-Firm Daily Drawdown &amp; Consistency Calculator" />
+  <meta property="og:description" content="Model exact FTMO 2-Step, Instant Funding 3% / Trailing 10%, and Trailing EOD drawdown buffers, 30% consistency caps, and losing-streak odds in your browser — no sign-up." />
+  <meta property="og:url" content="https://amine3068.github.io/mt5-prop-trading-toolkit/prop-firm-drawdown-calculator.html" />
+  <meta property="og:image" content="https://amine3068.github.io/mt5-prop-trading-toolkit/assets/img/kz_01_sessions_dark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Prop-Firm Daily Drawdown &amp; Consistency Calculator" />
+  <meta name="twitter:description" content="Exact Daily Loss, Static/Trailing Max DD, Consistency Rule &amp; Safe Next-Trade Risk % calculator — 100% client-side, zero sign-up." />
+  <meta name="twitter:image" content="https://amine3068.github.io/mt5-prop-trading-toolkit/assets/img/kz_01_sessions_dark.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Prop-Firm Daily Drawdown & Consistency Calculator",
+        "url": "https://amine3068.github.io/mt5-prop-trading-toolkit/prop-firm-drawdown-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "description": "Free client-side calculator for FTMO Max(Balance, Equity) daily drawdown, Static/Trailing EOD/Trailing Equity max drawdown, 30% consistency rule, and losing-streak survival."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "How does the FTMO Max(Balance, Equity) daily loss rule work?", "acceptedAnswer": {"@type": "Answer", "text": "At the daily UTC/server reset, the daily loss anchor equals whichever is higher between your day-start closed balance and your day-start floating equity. Your daily breach floor is that anchor minus the daily loss dollar limit (e.g., 5% of initial balance)."}},
+          {"@type": "Question", "name": "What is the difference between Trailing Equity and Trailing EOD drawdown?", "acceptedAnswer": {"@type": "Answer", "text": "Trailing Equity (intraday high-water mark) raises your drawdown floor immediately whenever floating equity reaches a new high. Trailing EOD only ratchets the floor upward based on your closed balance at end-of-day reset."}},
+          {"@type": "Question", "name": "How is the 30% consistency rule calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Consistency % equals Best Single Trading Day Profit divided by Total Realized Profit. If one winning day exceeds 30% of total profit, you must earn additional profit until Total Realized Profit is at least Best Day Profit / 0.30."}},
+          {"@type": "Question", "name": "Why use a 92% safety buffer instead of trading to 100% of the daily limit?", "acceptedAnswer": {"@type": "Answer", "text": "Wide spreads, slippage, or overnight swaps during rollover can push floating equity past a hard breach line before manual closing. A 90-92% automated lockout keeps a protective cushion."}},
+          {"@type": "Question", "name": "Can I enforce these drawdown rules automatically inside MetaTrader 5 without DLLs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DeskGuard Risk and Magic Ledger monitors Daily Loss, Static/Trailing Max DD, Consistency %, and native MT5 economic calendar news every 250 ms with zero DLL imports and zero WebRequest calls."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0d1424" stroke="#334155"/>
+          <path d="M8 23L13.5 9h2.2L21 23h-2.5l-1.2-3.4h-5.4L10.7 23H8zm4.6-5.4h3.9l-1.95-5.6-1.95 5.6z" fill="#38bdf8"/>
+          <path d="M19 11h7v2.1h-2.4V23h-2.2v-9.9H19V11z" fill="#10b981"/>
+        </svg>
+        <span>Prop-Firm <span class="hide-sm">MT5 &amp; MT4 </span>Toolkit</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#catalog">Tools (10)</a>
+        <a href="mt5-lot-size-calculator.html">Lot Calc</a>
+        <a href="mt4-to-mt5-free-trade-copier.html">MT4&harr;MT5 Copier</a>
+        <a href="index.html#presets">Presets</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://www.mql5.com/en/users/electron3068/seller" target="_blank" rel="noopener">MQL5 Storefront</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Toolkit</a> <span>/</span> <span>Prop-Firm Drawdown &amp; Consistency Calculator</span></div>
+        <div class="eyebrow">Free Browser Tool &bull; No Sign-Up &bull; 100% Client-Side</div>
+        <h1>Prop-Firm Daily Drawdown &amp; Consistency Calculator</h1>
+        <p>Check exactly how much buffer remains before breaching your Daily Loss, Static Max DD, Trailing EOD, or Trailing High-Water Equity limit &mdash; plus consecutive-loss survival, Kelly sizing, and the 30% consistency rule.</p>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:none;padding-top:10px;">
+      <div class="wrap">
+        <div class="calc-shell">
+          <div class="preset-bar" role="group" aria-label="Prop-firm rule presets">
+            <button class="pill active" type="button" data-preset="ftmo_2step">FTMO 2-Step (5% / 10%)</button>
+            <button class="pill" type="button" data-preset="ftmo_instant">Instant Funding (3% / 10% Trail)</button>
+            <button class="pill" type="button" data-preset="trailing_eod">Trailing EOD (5% / 8% EOD)</button>
+            <button class="pill" type="button" data-preset="custom">Custom Rules</button>
+          </div>
+          <p class="preset-note" id="preset-note"></p>
+
+          <div class="calc-grid">
+            <div class="calc-panel">
+              <h2>Account State &amp; Rules</h2>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="initialBalance">Initial Account Size (USD)</label>
+                  <input class="input-ctrl" id="initialBalance" type="number" min="100" step="1000" value="100000" />
+                </div>
+                <div class="field">
+                  <label for="currentEquity">Current Equity (USD)</label>
+                  <input class="input-ctrl" id="currentEquity" type="number" min="0" step="100" value="99200" />
+                </div>
+                <div class="field">
+                  <label for="dayStartBalance">Day-Start Closed Balance</label>
+                  <input class="input-ctrl" id="dayStartBalance" type="number" min="0" step="100" value="100000" />
+                </div>
+                <div class="field">
+                  <label for="dayStartEquity">Day-Start Floating Equity</label>
+                  <input class="input-ctrl" id="dayStartEquity" type="number" min="0" step="100" value="100600" />
+                </div>
+                <div class="field">
+                  <label for="dailyAnchorMode">Daily Loss Anchor</label>
+                  <select class="input-ctrl" id="dailyAnchorMode">
+                    <option value="MAX_BAL_EQ">Max(Bal, Eq) [FTMO]</option>
+                    <option value="START_BAL">Day-Start Balance</option>
+                    <option value="START_EQ">Day-Start Equity</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="dailyLossLimitPct">Daily Loss Limit (%)</label>
+                  <input class="input-ctrl" id="dailyLossLimitPct" type="number" min="0.1" max="50" step="0.1" value="5.0" />
+                </div>
+                <div class="field">
+                  <label for="maxDdMode">Max Drawdown Mode</label>
+                  <select class="input-ctrl" id="maxDdMode">
+                    <option value="STATIC">Static (Initial Balance)</option>
+                    <option value="TRAILING_EOD">Trailing EOD Balance</option>
+                    <option value="TRAILING_EQ">Trailing High-Water Equity</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="maxDdLimitPct">Max Drawdown Limit (%)</label>
+                  <input class="input-ctrl" id="maxDdLimitPct" type="number" min="0.1" max="90" step="0.1" value="10.0" />
+                </div>
+                <div class="field">
+                  <label for="eodHighBalance">EOD High Balance (Trailing EOD)</label>
+                  <input class="input-ctrl" id="eodHighBalance" type="number" min="0" step="100" value="100000" />
+                </div>
+                <div class="field">
+                  <label for="highWaterEquity">High-Water Equity (Trail Eq)</label>
+                  <input class="input-ctrl" id="highWaterEquity" type="number" min="0" step="100" value="100600" />
+                </div>
+                <div class="field">
+                  <label for="profitTargetPct">Profit Target (%)</label>
+                  <input class="input-ctrl" id="profitTargetPct" type="number" min="0" max="500" step="0.5" value="10.0" />
+                </div>
+                <div class="field">
+                  <label for="safetyBufferPct">Safety Auto-Lock Buffer (%)</label>
+                  <input class="input-ctrl" id="safetyBufferPct" type="number" min="10" max="100" step="1" value="92" />
+                </div>
+                <div class="field">
+                  <label for="consistencyCapPct">Consistency Cap % (0 = Off)</label>
+                  <input class="input-ctrl" id="consistencyCapPct" type="number" min="0" max="100" step="1" value="0" />
+                </div>
+                <div class="field">
+                  <label for="bestDayProfit">Best Day Profit (USD)</label>
+                  <input class="input-ctrl" id="bestDayProfit" type="number" min="0" step="50" value="1200" />
+                </div>
+                <div class="field">
+                  <label for="totalRealizedProfit">Total Realized Profit (USD)</label>
+                  <input class="input-ctrl" id="totalRealizedProfit" type="number" step="50" value="3200" />
+                </div>
+                <div class="field">
+                  <label for="riskPerTradePct">Planned Risk / Trade (%)</label>
+                  <input class="input-ctrl" id="riskPerTradePct" type="number" min="0.01" max="20" step="0.05" value="0.50" />
+                </div>
+                <div class="field">
+                  <label for="winRatePct">Strategy Win Rate (%)</label>
+                  <input class="input-ctrl" id="winRatePct" type="number" min="1" max="99" step="1" value="52" />
+                </div>
+                <div class="field">
+                  <label for="rewardToRisk">Average Reward : Risk (R)</label>
+                  <input class="input-ctrl" id="rewardToRisk" type="number" min="0.1" max="20" step="0.1" value="1.8" />
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-panel">
+              <h2>Live Survival &amp; Breach Analysis</h2>
+              <div class="hero-result">
+                <div>
+                  <div class="hero-result-lbl" id="hero-lbl">Binding Safe Buffer</div>
+                  <div class="hero-result-val" id="out-binding-room">$3,200</div>
+                </div>
+                <span class="status-pill status-ok" id="out-overall-status">SAFE</span>
+              </div>
+
+              <div class="meter-block">
+                <div class="meter-head">
+                  <span>Daily Loss Used (<span id="out-daily-anchor-txt">$100,600</span> anchor &rarr; floor <span id="out-daily-floor">$95,600</span>)</span>
+                  <strong id="out-daily-pct">28.0%</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill ok" id="bar-daily"></div></div>
+              </div>
+
+              <div class="meter-block">
+                <div class="meter-head">
+                  <span>Max Drawdown Used (floor <span id="out-max-floor">$90,000</span>)</span>
+                  <strong id="out-max-pct">8.0%</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill ok" id="bar-max"></div></div>
+              </div>
+
+              <div class="meter-block">
+                <div class="meter-head">
+                  <span>Profit Target Progress (target <span id="out-target-usd">$10,000</span>)</span>
+                  <strong id="out-target-pct">0.0%</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill sky" id="bar-target"></div></div>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card"><small>Daily Losses Left (Hard / Safe)</small><strong id="out-losses-daily">7 / 6</strong></div>
+                <div class="kpi-card"><small>Max DD Losses Left</small><strong id="out-losses-max">18</strong></div>
+                <div class="kpi-card"><small>Max Safe Next Risk %</small><strong id="out-safe-next">2.90%</strong></div>
+                <div class="kpi-card"><small>Streak Breach Odds (Daily)</small><strong id="out-streak-prob">0.59%</strong></div>
+                <div class="kpi-card"><small>Expectancy / Trade</small><strong id="out-expectancy">+0.46 R</strong></div>
+                <div class="kpi-card"><small>Half-Kelly Suggested Cap</small><strong id="out-half-kelly">12.7%</strong></div>
+              </div>
+
+              <div class="alert-line ok" id="out-consistency-box">Consistency rule disabled for this preset.</div>
+
+              <div class="copy-row">
+                <button class="btn btn-primary btn-sm" type="button" id="btn-copy">Copy Risk Summary</button>
+                <a class="btn btn-ghost btn-sm" href="mt5-lot-size-calculator.html">Size Next Trade (Lot Calc) &rarr;</a>
+                <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Automate These Exact Guards Inside MetaTrader 5</h2>
+            <p class="section-sub">Stop doing manual midnight math. Zero DLLs, zero WebRequest URLs, enforced automatically every 250 ms directly on your MT5 terminal.</p>
+          </div>
+        </div>
+        <div class="bridge-grid">
+          <div class="bridge-card">
+            <img class="demo-gif" src="assets/gif/deskguard_demo.gif" alt="DeskGuard Risk and Magic Ledger animated demo on XAUUSD M15" width="1100" height="620" loading="lazy" />
+            <div class="tag-row">
+              <span class="tag tag-pro">Pro Suite</span>
+              <span class="tag tag-live">Live Demo</span>
+              <span class="tag">MT5 Utility</span>
+            </div>
+            <h3>DeskGuard Risk and Magic Ledger</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.88rem;">Monitors Daily Loss (<code>Max(Bal, Eq)</code>), Static / Trailing Equity / Trailing EOD DD, 30% Consistency Cap, per-Magic EA kill-switches, and native MT5 economic calendar news automatically.</p>
+            <div class="widget-wrap">
+              <div class="widget-box">
+                <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222503" title="Download DeskGuard Risk and Magic Ledger from MQL5 Market">
+                  <img src="https://www.mql5.com/en/market/widget/222503/mid?f=1&amp;fw=html" alt="DeskGuard Risk and Magic Ledger MQL5 Market widget" width="400" height="60" />
+                </a>
+              </div>
+              <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-ghost btn-sm" href="presets/222503/DeskGuard_FTMO_2Step_5Daily_10Max.set" download>FTMO 2-Step .set</a>
+              <a class="btn btn-ghost btn-sm" href="presets/222503/DeskGuard_InstantFunding_3Daily_10Trail.set" download>Instant 3% .set</a>
+            </div>
+          </div>
+
+          <div class="bridge-card">
+            <img class="demo-gif" src="assets/gif/killzones_demo.gif" alt="Session Killzones and Prop HUD v1.10 animated demo on XAUUSD M15" width="1100" height="620" loading="lazy" />
+            <div class="tag-row">
+              <span class="tag tag-free">Free Market</span>
+              <span class="tag tag-live">Live Demo</span>
+              <span class="tag">MT5 Indicator</span>
+            </div>
+            <h3>Session Killzones and Prop HUD v1.10</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.88rem;">Keep your FTMO Daily DD %, ADR(14)%, Spread/%ATR, Asia/London/NY overlap boxes, and native MT5 calendar countdown visible on every chart for free.</p>
+            <div class="widget-wrap">
+              <div class="widget-box">
+                <a target="_blank" rel="noopener" href="https://www.mql5.com/en/market/product/222760" title="Download Session Killzones and Prop HUD from MQL5 Market">
+                  <img src="https://www.mql5.com/en/market/widget/222760/mid?f=1&amp;fw=html" alt="Session Killzones and Prop HUD MQL5 Market widget" width="400" height="60" />
+                </a>
+              </div>
+              <div class="widget-attr"><a href="https://www.mql5.com/?utm_source=market.widget&amp;utm_medium=link&amp;utm_term=market&amp;utm_content=visit.mql5.market&amp;utm_campaign=202.market.widget" rel="noopener nofollow" target="_blank">MQL5 Algo Trading Community</a></div>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-ghost btn-sm" href="presets/222760/Killzones_FTMO_AutoUTC_Dark.set" download>FTMO Auto-UTC .set</a>
+              <a class="btn btn-ghost btn-sm" href="presets/222760/Killzones_InstantFunding_3pct_AutoTheme.set" download>Instant 3% .set</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><h2>How Prop-Firm Drawdown Math Trips Most Traders</h2></div></div>
+        <div class="seo-prose">
+          <div class="prose-box">
+            <h3>The Floating-Profit Reset Trap</h3>
+            <p>If your account starts the day with <code>$100,000</code> balance and <code>+$600</code> in open floating profit, FTMO&rsquo;s <code>Max(Balance, Equity)</code> rule anchors your daily loss at <strong>$100,600</strong> &mdash; meaning a reversal to <code>$95,600</code> fails a 5% daily rule even though your closed balance only dropped 4.4%.</p>
+          </div>
+          <div class="prose-box">
+            <h3>Trailing Equity vs Trailing EOD</h3>
+            <p>Intraday trailing equity ratchets your loss floor up tick-by-tick during open spikes. Trailing EOD only ratchets at daily close &mdash; making intraday breathing room dramatically wider for swing and breakout strategies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><div><h2>Frequently Asked Questions</h2></div></div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How does the FTMO Max(Balance, Equity) daily loss rule work?</summary>
+            <p>At the daily UTC/server reset, the daily loss anchor equals whichever is higher between your day-start closed balance and your day-start floating equity. Your daily breach floor is that anchor minus the daily loss dollar limit (e.g., 5% of initial balance).</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the difference between Trailing Equity and Trailing EOD drawdown?</summary>
+            <p>Trailing Equity (high-water mark) raises your drawdown floor immediately whenever floating equity hits a new peak. Trailing EOD only updates once per day using your closed balance at rollover.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is the 30% consistency rule calculated?</summary>
+            <p><code>Consistency % = Best Day Profit &divide; Total Realized Profit</code>. If one big day makes up more than 30% of your total profit, the calculator shows the exact total realized profit required before requesting a payout.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why apply a 90&ndash;92% safety buffer instead of trading to 100%?</summary>
+            <p>Rollover spreads, slippage during high-impact news, and swap charges can push equity through a hard breach before a manual close finishes. Keeping an 8&ndash;10% cushion prevents accidental violations.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does this calculator store or transmit my account numbers?</summary>
+            <p>No. Every calculation runs locally in JavaScript inside your browser using zero external scripts, zero cookies, and zero network requests.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Aminou Tcha Abi (electron3068)</strong> &mdash; Independent MQL5 &amp; MT4 Developer<br />
+          <span>Client-side calculation engine (<code>assets/js/calc-engine.js</code>) licensed under MIT.</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <a href="index.html">All 10 Tools</a>
+          <a href="mt5-lot-size-calculator.html">MT5 Lot Calculator</a>
+          <a href="mt4-to-mt5-free-trade-copier.html">MT4&harr;MT5 Copier</a>
+          <a href="https://www.mql5.com/en/users/electron3068/seller" target="_blank" rel="noopener">MQL5 Storefront</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Risk Disclaimer: Trading leveraged financial instruments involves substantial risk of loss. This calculator models common prop-firm formulas for educational risk-planning purposes only and does not verify individual broker terms or guarantee passing evaluations. Always confirm exact rules with your prop firm.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/calc-engine.js"></script>
+  <script>
+    (function () {
+      const E = window.PropCalcEngine;
+      const $ = (id) => document.getElementById(id);
+      const fmtUsd = (v) => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
+      const fmtPct = (v, d = 1) => v.toFixed(d) + "%";
+
+      let lastSummary = "";
+      let activePreset = "ftmo_2step";
+
+      const fields = [
+        "initialBalance", "currentEquity", "dayStartBalance", "dayStartEquity",
+        "dailyAnchorMode", "dailyLossLimitPct", "maxDdMode", "maxDdLimitPct",
+        "eodHighBalance", "highWaterEquity", "profitTargetPct", "safetyBufferPct",
+        "consistencyCapPct", "bestDayProfit", "totalRealizedProfit",
+        "riskPerTradePct", "winRatePct", "rewardToRisk"
+      ];
+
+      function applyPreset(key) {
+        const p = E.PROP_PRESETS[key];
+        if (!p) return;
+        activePreset = key;
+        $("initialBalance").value = p.initialBalance;
+        $("dayStartBalance").value = p.initialBalance;
+        $("dayStartEquity").value = key === "ftmo_2step" ? Math.round(p.initialBalance * 1.006) : p.initialBalance;
+        $("currentEquity").value = key === "ftmo_2step" ? Math.round(p.initialBalance * 0.992) : Math.round(p.initialBalance * 0.99);
+        $("eodHighBalance").value = p.initialBalance;
+        $("highWaterEquity").value = key === "ftmo_instant" ? Math.round(p.initialBalance * 1.015) : p.initialBalance;
+        $("dailyAnchorMode").value = p.dailyAnchorMode;
+        $("dailyLossLimitPct").value = p.dailyLossLimitPct;
+        $("maxDdMode").value = p.maxDdMode;
+        $("maxDdLimitPct").value = p.maxDdLimitPct;
+        $("profitTargetPct").value = p.profitTargetPct;
+        $("safetyBufferPct").value = p.safetyBufferPct;
+        $("consistencyCapPct").value = p.consistencyCapPct;
+        $("preset-note").textContent = p.note;
+        document.querySelectorAll(".preset-bar .pill").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-preset") === key);
+        });
+        update();
+      }
+
+      function setBar(el, pct, status) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        el.style.width = clamped.toFixed(1) + "%";
+        el.className = "meter-fill " + (status === "BREACHED" || status === "CRITICAL" ? "danger" : (status === "CAUTION" ? "warn" : "ok"));
+      }
+
+      function pillClass(st) {
+        if (st === "BREACHED" || st === "CRITICAL") return "status-pill status-danger";
+        if (st === "CAUTION") return "status-pill status-warn";
+        return "status-pill status-ok";
+      }
+
+      function update() {
+        const params = {};
+        fields.forEach((f) => { params[f] = $(f).value; });
+        const r = E.computePropDrawdown(params);
+
+        const worstStatus = (r.dailyBreached || r.maxBreached)
+          ? "BREACHED"
+          : (r.dailyStatus === "CRITICAL" || r.maxStatus === "CRITICAL")
+            ? "CRITICAL"
+            : (r.dailyStatus === "CAUTION" || r.maxStatus === "CAUTION") ? "CAUTION" : "SAFE";
+
+        $("hero-lbl").textContent = "Binding Safe Buffer (" + (r.bindingConstraint === "DAILY" ? "Daily Loss" : "Max DD") + ")";
+        $("out-binding-room").textContent = fmtUsd(r.bindingSafeRoomUsd);
+        $("out-overall-status").textContent = worstStatus;
+        $("out-overall-status").className = pillClass(worstStatus);
+
+        $("out-daily-anchor-txt").textContent = fmtUsd(r.dailyAnchor);
+        $("out-daily-floor").textContent = fmtUsd(r.dailyFloor);
+        $("out-daily-pct").textContent = fmtPct(r.dailyUsedPct, 1);
+        setBar($("bar-daily"), r.dailyUsedPct, r.dailyStatus);
+
+        $("out-max-floor").textContent = fmtUsd(r.maxFloor);
+        $("out-max-pct").textContent = fmtPct(r.maxUsedPct, 1);
+        setBar($("bar-max"), r.maxUsedPct, r.maxStatus);
+
+        $("out-target-usd").textContent = fmtUsd(r.profitTargetUsd);
+        $("out-target-pct").textContent = fmtPct(r.profitProgressPct, 1);
+        $("bar-target").style.width = Math.max(0, Math.min(100, r.profitProgressPct)).toFixed(1) + "%";
+
+        $("out-losses-daily").textContent = r.consecutiveLossesDaily + " / " + r.consecutiveLossesSafe;
+        $("out-losses-max").textContent = String(r.consecutiveLossesMax);
+        $("out-safe-next").textContent = fmtPct(r.maxSafeNextRiskPct, 2);
+        $("out-streak-prob").textContent = r.streakDailyProbPct < 0.01 ? "<0.01%" : fmtPct(r.streakDailyProbPct, 2);
+        $("out-expectancy").textContent = (r.expectancyR >= 0 ? "+" : "") + r.expectancyR.toFixed(2) + " R";
+        $("out-half-kelly").textContent = fmtPct(r.halfKellyPct, 1);
+
+        const cBox = $("out-consistency-box");
+        if (r.consistencyCapPct <= 0) {
+          cBox.className = "alert-line";
+          cBox.textContent = "Consistency cap disabled (0%). Enable e.g. 30% for Instant Funding evaluations.";
+        } else if (r.consistencyStatus === "OK") {
+          cBox.className = "alert-line ok";
+          cBox.textContent = `Consistency OK: Best day is ${r.consistencyPct.toFixed(1)}% of total profit (cap ${r.consistencyCapPct}%).`;
+        } else if (r.consistencyStatus === "EXCEEDED") {
+          cBox.className = "alert-line danger";
+          cBox.textContent = `Consistency EXCEEDED (${r.consistencyPct.toFixed(1)}% > ${r.consistencyCapPct}%). Need ${fmtUsd(r.requiredTotalProfitForConsistency)} total realized profit to comply.`;
+        } else {
+          cBox.className = "alert-line warn";
+          cBox.textContent = "Enter Best Day Profit and Total Realized Profit to check the consistency ratio.";
+        }
+
+        lastSummary = [
+          `Prop-Firm Risk Snapshot (${E.PROP_PRESETS[activePreset].label})`,
+          `Equity: ${fmtUsd(r.currentEquity)} | Status: ${worstStatus}`,
+          `Daily Floor: ${fmtUsd(r.dailyFloor)} (${r.dailyUsedPct.toFixed(1)}% used, safe buffer ${fmtUsd(r.dailySafeRoomUsd)})`,
+          `Max DD Floor: ${fmtUsd(r.maxFloor)} (${r.maxUsedPct.toFixed(1)}% used)`,
+          `Consecutive Losses Left (Daily Hard / Safe): ${r.consecutiveLossesDaily} / ${r.consecutiveLossesSafe}`,
+          `Max Safe Next Trade Risk: ${r.maxSafeNextRiskPct.toFixed(2)}% | Expectancy: ${r.expectancyR >= 0 ? "+" : ""}${r.expectancyR.toFixed(2)}R`
+        ].join("\n");
+      }
+
+      document.querySelectorAll(".preset-bar .pill").forEach((btn) => {
+        btn.addEventListener("click", () => applyPreset(btn.getAttribute("data-preset")));
+      });
+      fields.forEach((f) => $(f).addEventListener("input", update));
+      fields.forEach((f) => $(f).addEventListener("change", update));
+
+      $("btn-copy").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(lastSummary);
+          $("copy-feedback").textContent = "Copied summary!";
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = lastSummary;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          $("copy-feedback").textContent = "Copied summary!";
+        }
+        setTimeout(() => { $("copy-feedback").textContent = ""; }, 2500);
+      });
+
+      applyPreset("ftmo_2step");
+    })();
+  </script>
+</body>
+</html>
