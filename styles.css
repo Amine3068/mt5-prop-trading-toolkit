@@ -1030,8 +1030,11 @@ tr:last-child td {
 }
 
 @media (max-width: 960px) {
-  .seo-prose {
+  .calc-grid, .bridge-grid, .tool-hub-grid, .seo-prose {
     grid-template-columns: 1fr;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
